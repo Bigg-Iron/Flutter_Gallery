@@ -18,7 +18,7 @@ import 'package:gallery/feature_discovery/overlay.dart';
 class FeatureDiscoveryController extends StatefulWidget {
   final Widget child;
 
-  const FeatureDiscoveryController(this.child, {Key key}) : super(key: key);
+  const FeatureDiscoveryController(this.child, {Key? key}) : super(key: key);
 
   static _FeatureDiscoveryControllerState of(BuildContext context) {
     final matchResult =
@@ -110,14 +110,14 @@ class FeatureDiscovery extends StatefulWidget {
   static const gestureDetectorKey = Key('gesture detector key');
 
   const FeatureDiscovery({
-    Key key,
-    @required this.title,
-    @required this.description,
-    @required this.child,
-    @required this.showOverlay,
-    this.onDismiss,
-    this.onTap,
-    this.color,
+    Key? key,
+    required this.title,
+    required this.description,
+    required this.child,
+    required this.showOverlay,
+    required this.onDismiss,
+    required this.onTap,
+    required this.color,
   }) : super(key: key);
 
   @override
@@ -129,13 +129,13 @@ class _FeatureDiscoveryState extends State<FeatureDiscovery>
   bool showOverlay = false;
   FeatureDiscoveryStatus status = FeatureDiscoveryStatus.closed;
 
-  AnimationController openController;
-  AnimationController rippleController;
-  AnimationController tapController;
-  AnimationController dismissController;
+  late AnimationController openController;
+  late AnimationController rippleController;
+  late AnimationController tapController;
+  late AnimationController dismissController;
 
-  Animations animations;
-  OverlayEntry overlay;
+  late Animations animations;
+  OverlayEntry? overlay;
 
   Widget buildOverlay(BuildContext ctx, Offset center) {
     debugCheckHasMediaQuery(ctx);
@@ -217,33 +217,10 @@ class _FeatureDiscoveryState extends State<FeatureDiscovery>
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (ctx, _) {
-      if (overlay != null) {
-        SchedulerBinding.instance.addPostFrameCallback((_) {
-          // [OverlayEntry] needs to be explicitly rebuilt when necessary.
-          overlay.markNeedsBuild();
-        });
-      } else {
-        if (showOverlay && !FeatureDiscoveryController.of(ctx).isLocked) {
-          final entry = OverlayEntry(
-            builder: (_) => buildOverlay(ctx, getOverlayCenter(ctx)),
-          );
-
-          // Lock [FeatureDiscoveryController] early in order to prevent
-          // another [FeatureDiscovery] widget from trying to show its
-          // overlay while the post frame callback and set state are not
-          // complete.
-          FeatureDiscoveryController.of(ctx).lock();
-
-          SchedulerBinding.instance.addPostFrameCallback((_) {
-            setState(() {
-              overlay = entry;
-              status = FeatureDiscoveryStatus.closed;
-              openController.forward(from: 0.0);
-            });
-            Overlay.of(context).insert(entry);
-          });
-        }
-      }
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        // [OverlayEntry] needs to be explicitly rebuilt when necessary.
+        overlay?.markNeedsBuild();
+      });
       return widget.child;
     });
   }
@@ -311,7 +288,7 @@ class _FeatureDiscoveryState extends State<FeatureDiscovery>
         if (animationStatus == AnimationStatus.forward) {
           setState(() => status = FeatureDiscoveryStatus.tap);
         } else if (animationStatus == AnimationStatus.completed) {
-          widget.onTap?.call();
+          widget.onTap.call();
           cleanUponOverlayClose();
         }
       });
@@ -327,17 +304,13 @@ class _FeatureDiscoveryState extends State<FeatureDiscovery>
         if (animationStatus == AnimationStatus.forward) {
           setState(() => status = FeatureDiscoveryStatus.dismiss);
         } else if (animationStatus == AnimationStatus.completed) {
-          widget.onDismiss?.call();
+          widget.onDismiss.call();
           cleanUponOverlayClose();
         }
       });
   }
 
   void initAnimations() {
-    assert(openController != null);
-    assert(rippleController != null);
-    assert(tapController != null);
-    assert(dismissController != null);
 
     animations = Animations(
       openController,
@@ -371,10 +344,10 @@ class _FeatureDiscoveryState extends State<FeatureDiscovery>
   @override
   void dispose() {
     overlay?.remove();
-    openController?.dispose();
-    rippleController?.dispose();
-    tapController?.dispose();
-    dismissController?.dispose();
+    openController.dispose();
+    rippleController.dispose();
+    tapController.dispose();
+    dismissController.dispose();
     super.dispose();
   }
 }

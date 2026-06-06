@@ -17,12 +17,12 @@ const _peakVelocityProgress = 0.379146;
 
 class _FrontLayer extends StatelessWidget {
   const _FrontLayer({
-    Key key,
+    Key? key,
     this.onTap,
-    this.child,
+    required this.child,
   }) : super(key: key);
 
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget child;
 
   @override
@@ -44,15 +44,13 @@ class _FrontLayer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          onTap != null
-              ? GestureDetector(
+          GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   excludeFromSemantics:
                       true, // Because there is already a "Close Menu" button on screen.
                   onTap: onTap,
                   child: pageTopArea,
-                )
-              : pageTopArea,
+                ),
           Expanded(
             child: child,
           ),
@@ -64,14 +62,12 @@ class _FrontLayer extends StatelessWidget {
 
 class _BackdropTitle extends AnimatedWidget {
   const _BackdropTitle({
-    Key key,
-    Animation<double> listenable,
-    this.onPress,
-    @required this.frontTitle,
-    @required this.backTitle,
-  })  : assert(frontTitle != null),
-        assert(backTitle != null),
-        super(key: key, listenable: listenable);
+    Key? key,
+    required Animation<double> listenable,
+    required this.onPress,
+    required this.frontTitle,
+    required this.backTitle,
+  })  : super(key: key, listenable: listenable);
 
   final void Function() onPress;
   final Widget frontTitle;
@@ -100,13 +96,13 @@ class _BackdropTitle extends AnimatedWidget {
               );
 
     final menuButtonTooltip = animation.isCompleted
-        ? GalleryLocalizations.of(context).shrineTooltipOpenMenu
+        ? GalleryLocalizations.of(context)!.shrineTooltipOpenMenu
         : animation.isDismissed
-            ? GalleryLocalizations.of(context).shrineTooltipCloseMenu
+            ? GalleryLocalizations.of(context)!.shrineTooltipCloseMenu
             : null;
 
     return DefaultTextStyle(
-      style: Theme.of(context).primaryTextTheme.headline6,
+      style: Theme.of(context).primaryTextTheme.titleLarge!,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
       child: Row(children: [
@@ -182,12 +178,12 @@ class _BackdropTitle extends AnimatedWidget {
 /// front or back layer is showing.
 class Backdrop extends StatefulWidget {
   const Backdrop({
-    Key key,
-    @required this.frontLayer,
-    @required this.backLayer,
-    @required this.frontTitle,
-    @required this.backTitle,
-    @required this.controller,
+    Key? key,
+    required this.frontLayer,
+    required this.backLayer,
+    required this.frontTitle,
+    required this.backTitle,
+    required this.controller,
   }) : super(key: key);
 
   final Widget frontLayer;
@@ -203,8 +199,8 @@ class Backdrop extends StatefulWidget {
 class _BackdropState extends State<Backdrop>
     with SingleTickerProviderStateMixin {
   final GlobalKey _backdropKey = GlobalKey(debugLabel: 'Backdrop');
-  AnimationController _controller;
-  Animation<RelativeRect> _layerAnimation;
+  late AnimationController _controller;
+  late Animation<RelativeRect> _layerAnimation;
 
   @override
   void initState() {
@@ -340,12 +336,12 @@ class _BackdropState extends State<Backdrop>
       actions: [
         IconButton(
           icon: const Icon(Icons.search),
-          tooltip: GalleryLocalizations.of(context).shrineTooltipSearch,
+          tooltip: GalleryLocalizations.of(context)!.shrineTooltipSearch,
           onPressed: () {},
         ),
         IconButton(
           icon: const Icon(Icons.tune),
-          tooltip: GalleryLocalizations.of(context).shrineTooltipSettings,
+          tooltip: GalleryLocalizations.of(context)!.shrineTooltipSettings,
           onPressed: () {},
         ),
       ],
@@ -367,9 +363,9 @@ class _BackdropState extends State<Backdrop>
 
 class DesktopBackdrop extends StatelessWidget {
   const DesktopBackdrop({
-    Key key,
-    @required this.frontLayer,
-    @required this.backLayer,
+    Key? key,
+    required this.frontLayer,
+    required this.backLayer,
   }) : super(key: key);
 
   final Widget frontLayer;

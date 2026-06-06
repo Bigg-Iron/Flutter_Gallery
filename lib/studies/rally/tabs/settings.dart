@@ -10,7 +10,7 @@ import 'package:gallery/studies/rally/data.dart';
 import 'package:gallery/studies/rally/routes.dart' as rally_route;
 
 class SettingsView extends StatefulWidget {
-  const SettingsView({Key key}) : super(key: key);
+  const SettingsView({Key? key}) : super(key: key);
 
   @override
   _SettingsViewState createState() => _SettingsViewState();
@@ -50,8 +50,7 @@ class _SettingsItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton(
       style: TextButton.styleFrom(
-        primary: Colors.white,
-        padding: EdgeInsets.zero,
+        foregroundColor: Colors.white, padding: EdgeInsets.zero,
       ),
       onPressed: () {
         Navigator.of(context).restorablePushNamed(rally_route.loginRoute);

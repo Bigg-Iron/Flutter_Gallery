@@ -8,10 +8,10 @@ import 'package:gallery/studies/rally/colors.dart';
 
 class TabWithSidebar extends StatelessWidget {
   const TabWithSidebar({
-    Key key,
-    this.restorationId,
-    @required this.mainView,
-    @required this.sidebarItems,
+    Key? key,
+    required this.restorationId,
+    required this.mainView,
+    required this.sidebarItems,
   }) : super(key: key);
 
   final Widget mainView;
@@ -57,7 +57,7 @@ class TabWithSidebar extends StatelessWidget {
 }
 
 class SidebarItem extends StatelessWidget {
-  const SidebarItem({Key key, this.value, this.title}) : super(key: key);
+  const SidebarItem({Key? key, required this.value, required this.title}) : super(key: key);
 
   final String value;
   final String title;
@@ -71,7 +71,7 @@ class SidebarItem extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           title,
-          style: textTheme.bodyText2.copyWith(
+          style: textTheme.bodyMedium!.copyWith(
             fontSize: 16,
             color: RallyColors.gray60,
           ),
@@ -79,7 +79,7 @@ class SidebarItem extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           value,
-          style: textTheme.bodyText1.copyWith(fontSize: 20),
+          style: textTheme.bodyLarge!.copyWith(fontSize: 20),
         ),
         const SizedBox(height: 8),
         Container(

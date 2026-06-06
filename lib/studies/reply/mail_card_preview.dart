@@ -13,16 +13,14 @@ const _iconAssetLocation = 'reply/icons';
 
 class MailPreviewCard extends StatelessWidget {
   const MailPreviewCard({
-    Key key,
-    @required this.id,
-    @required this.email,
-    @required this.onDelete,
-    @required this.onStar,
-    @required this.isStarred,
-    @required this.onStarredMailbox,
-  })  : assert(id != null),
-        assert(email != null),
-        super(key: key);
+    Key? key,
+    required this.id,
+    required this.email,
+    required this.onDelete,
+    required this.onStar,
+    required this.isStarred,
+    required this.onStarredMailbox,
+  })  : super(key: key);
 
   final int id;
   final Email email;
@@ -106,7 +104,7 @@ class MailPreviewCard extends StatelessWidget {
                   : theme.scaffoldBackgroundColor,
               iconColor: isStarred
                   ? colorScheme.onSecondary
-                  : colorScheme.onBackground,
+                  : colorScheme.onSurface,
               alignment: Alignment.centerRight,
               padding: const EdgeInsetsDirectional.only(end: 20),
             ),
@@ -120,16 +118,12 @@ class MailPreviewCard extends StatelessWidget {
 
 class _DismissibleContainer extends StatelessWidget {
   const _DismissibleContainer({
-    @required this.icon,
-    @required this.backgroundColor,
-    @required this.iconColor,
-    @required this.alignment,
-    @required this.padding,
-  })  : assert(icon != null),
-        assert(backgroundColor != null),
-        assert(iconColor != null),
-        assert(alignment != null),
-        assert(padding != null);
+    required this.icon,
+    required this.backgroundColor,
+    required this.iconColor,
+    required this.alignment,
+    required this.padding,
+  });
 
   final String icon;
   final Color backgroundColor;
@@ -141,7 +135,7 @@ class _DismissibleContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       alignment: alignment,
-      curve: standardEasing,
+      curve: Easing.legacy,
       color: backgroundColor,
       duration: kThemeAnimationDuration,
       padding: padding,
@@ -162,14 +156,12 @@ class _DismissibleContainer extends StatelessWidget {
 
 class _MailPreview extends StatelessWidget {
   const _MailPreview({
-    @required this.id,
-    @required this.email,
-    @required this.onTap,
-    this.onStar,
-    this.onDelete,
-  })  : assert(id != null),
-        assert(email != null),
-        assert(onTap != null);
+    required this.id,
+    required this.email,
+    required this.onTap,
+    required this.onStar,
+    required this.onDelete,
+  });
 
   final int id;
   final Email email;
@@ -214,10 +206,10 @@ class _MailPreview extends StatelessWidget {
                           children: [
                             Text(
                               '${email.sender} - ${email.time}',
-                              style: textTheme.caption,
+                              style: textTheme.bodySmall,
                             ),
                             const SizedBox(height: 4),
-                            Text(email.subject, style: textTheme.headline5),
+                            Text(email.subject, style: textTheme.headlineSmall),
                             const SizedBox(height: 16),
                           ],
                         ),
@@ -238,14 +230,14 @@ class _MailPreview extends StatelessWidget {
                       email.message,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
-                      style: textTheme.bodyText2,
+                      style: textTheme.bodyMedium,
                     ),
                   ),
                   if (email.containsPictures) ...[
-                    Flexible(
+                    const Flexible(
                       fit: FlexFit.loose,
                       child: Column(
-                        children: const [
+                        children: [
                           SizedBox(height: 20),
                           _PicturePreview(),
                         ],
@@ -289,11 +281,11 @@ class _PicturePreview extends StatelessWidget {
 
 class _MailPreviewActionBar extends StatelessWidget {
   const _MailPreviewActionBar({
-    @required this.avatar,
-    this.isStarred,
-    this.onStar,
-    this.onDelete,
-  }) : assert(avatar != null);
+    required this.avatar,
+    required this.isStarred,
+    required this.onStar,
+    required this.onDelete,
+  });
 
   final String avatar;
   final bool isStarred;

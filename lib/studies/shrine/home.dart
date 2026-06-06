@@ -14,7 +14,7 @@ import 'package:scoped_model/scoped_model.dart';
 const _ordinalSortKeyName = 'home';
 
 class ProductPage extends StatelessWidget {
-  const ProductPage({Key key}) : super(key: key);
+  const ProductPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +31,10 @@ class ProductPage extends StatelessWidget {
 
 class HomePage extends StatelessWidget {
   const HomePage({
-    this.expandingBottomSheet,
-    this.scrim,
-    this.backdrop,
-    Key key,
+    required this.expandingBottomSheet,
+    required this.scrim,
+    required this.backdrop,
+    Key? key,
   }) : super(key: key);
 
   final ExpandingBottomSheet expandingBottomSheet;

@@ -15,11 +15,11 @@ import 'package:vector_math/vector_math_64.dart' show Vector3;
 @immutable
 class Board extends Object with IterableMixin<BoardPoint> {
   Board({
-    @required this.boardRadius,
-    @required this.hexagonRadius,
-    @required this.hexagonMargin,
-    this.selected,
-    List<BoardPoint> boardPoints,
+    required this.boardRadius,
+    required this.hexagonRadius,
+    required this.hexagonMargin,
+    required this.selected,
+    required List<BoardPoint> boardPoints,
   })  : assert(boardRadius > 0),
         assert(hexagonRadius > 0),
         assert(hexagonMargin >= 0) {
@@ -41,16 +41,7 @@ class Board extends Object with IterableMixin<BoardPoint> {
       Offset(hexStart.x - centerToFlat, hexStart.y + 0.5 * hexagonRadiusPadded),
     ]);
 
-    if (boardPoints != null) {
-      _boardPoints.addAll(boardPoints);
-    } else {
-      // Generate boardPoints for a fresh board.
-      var boardPoint = _getNextBoardPoint(null);
-      while (boardPoint != null) {
-        _boardPoints.add(boardPoint);
-        boardPoint = _getNextBoardPoint(boardPoint);
-      }
-    }
+    _boardPoints.addAll(boardPoints);
   }
 
   final int boardRadius; // Number of hexagons from center to edge.
@@ -83,12 +74,8 @@ class Board extends Object with IterableMixin<BoardPoint> {
   // Get the BoardPoint that comes after the given BoardPoint. If given null,
   // returns the origin BoardPoint. If given BoardPoint is the last, returns
   // null.
-  BoardPoint _getNextBoardPoint(BoardPoint boardPoint) {
+  BoardPoint? _getNextBoardPoint(BoardPoint boardPoint) {
     // If before the first element.
-    if (boardPoint == null) {
-      return BoardPoint(-boardRadius, 0);
-    }
-
     final rRange = _getRRangeForQ(boardPoint.q);
 
     // If at or after the last element.
@@ -132,7 +119,7 @@ class Board extends Object with IterableMixin<BoardPoint> {
   // Return the q,r BoardPoint for a point in the scene, where the origin is in
   // the center of the board in both coordinate systems. If no BoardPoint at the
   // location, return null.
-  BoardPoint pointToBoardPoint(Offset point) {
+  BoardPoint? pointToBoardPoint(Offset point) {
     final pointCentered = Offset(
       point.dx - size.width / 2,
       point.dy - size.height / 2,
@@ -217,29 +204,28 @@ class Board extends Object with IterableMixin<BoardPoint> {
   }
 }
 
-class _BoardIterator extends Iterator<BoardPoint> {
+class _BoardIterator implements Iterator<BoardPoint> {
   _BoardIterator(this.boardPoints);
 
   final List<BoardPoint> boardPoints;
-  int currentIndex;
+  int? _currentIndex;
 
   @override
-  BoardPoint current;
+  late BoardPoint current;
 
   @override
   bool moveNext() {
-    if (currentIndex == null) {
-      currentIndex = 0;
+    if (_currentIndex == null) {
+      _currentIndex = 0;
     } else {
-      currentIndex++;
+      _currentIndex = _currentIndex! + 1;
     }
 
-    if (currentIndex >= boardPoints.length) {
-      current = null;
+    if (_currentIndex! >= boardPoints.length) {
       return false;
     }
 
-    current = boardPoints[currentIndex];
+    current = boardPoints[_currentIndex!];
     return true;
   }
 }
@@ -248,9 +234,7 @@ class _BoardIterator extends Iterator<BoardPoint> {
 @immutable
 class _Range {
   const _Range(this.min, this.max)
-      : assert(min != null),
-        assert(max != null),
-        assert(min <= max);
+      : assert(min <= max);
 
   final int min;
   final int max;
@@ -286,7 +270,7 @@ class BoardPoint {
   }
 
   @override
-  int get hashCode => hashValues(q, r);
+  int get hashCode => Object.hash(q, r);
 
   BoardPoint copyWithColor(Color nextColor) =>
       BoardPoint(q, r, color: nextColor);

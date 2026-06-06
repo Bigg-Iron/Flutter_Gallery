@@ -5,9 +5,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:gallery/l10n/gallery_localizations.dart';
-
 import 'package:gallery/data/gallery_options.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/adaptive.dart';
 import 'package:gallery/layout/image_placeholder.dart';
 import 'package:gallery/layout/letter_spacing.dart';
@@ -18,7 +17,7 @@ import 'package:gallery/studies/shrine/theme.dart';
 
 const _horizontalPadding = 24.0;
 
-double desktopLoginScreenMainAreaWidth({BuildContext context}) {
+double desktopLoginScreenMainAreaWidth({required BuildContext context}) {
   return min(
     360 * reducedTextScale(context),
     MediaQuery.of(context).size.width - 2 * _horizontalPadding,
@@ -26,7 +25,7 @@ double desktopLoginScreenMainAreaWidth({BuildContext context}) {
 }
 
 class LoginPage extends StatelessWidget {
-  const LoginPage({Key key}) : super(key: key);
+  const LoginPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +39,9 @@ class LoginPage extends StatelessWidget {
                   child: Center(
                     child: SizedBox(
                       width: desktopLoginScreenMainAreaWidth(context: context),
-                      child: Column(
+                      child: const Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: const [
+                        children: [
                           _ShrineLogo(),
                           SizedBox(height: 40),
                           _UsernameTextField(),
@@ -101,7 +100,7 @@ class _ShrineLogo extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             'SHRINE',
-            style: Theme.of(context).textTheme.headline5,
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
         ],
       ),
@@ -123,7 +122,7 @@ class _UsernameTextField extends StatelessWidget {
         restorationId: 'username_text_field',
         cursorColor: colorScheme.onSurface,
         decoration: InputDecoration(
-          labelText: GalleryLocalizations.of(context).shrineLoginUsernameLabel,
+          labelText: GalleryLocalizations.of(context)!.shrineLoginUsernameLabel,
           labelStyle: TextStyle(
               letterSpacing: letterSpacingOrNone(mediumLetterSpacing)),
         ),
@@ -146,7 +145,7 @@ class _PasswordTextField extends StatelessWidget {
         cursorColor: colorScheme.onSurface,
         obscureText: true,
         decoration: InputDecoration(
-          labelText: GalleryLocalizations.of(context).shrineLoginPasswordLabel,
+          labelText: GalleryLocalizations.of(context)!.shrineLoginPasswordLabel,
           labelStyle: TextStyle(
               letterSpacing: letterSpacingOrNone(mediumLetterSpacing)),
         ),
@@ -190,7 +189,7 @@ class _CancelAndNextButtons extends StatelessWidget {
             child: Padding(
               padding: buttonTextPadding,
               child: Text(
-                GalleryLocalizations.of(context).shrineCancelButtonCaption,
+                GalleryLocalizations.of(context)!.shrineCancelButtonCaption,
                 style: TextStyle(color: colorScheme.onSurface),
               ),
             ),
@@ -208,7 +207,7 @@ class _CancelAndNextButtons extends StatelessWidget {
             child: Padding(
               padding: buttonTextPadding,
               child: Text(
-                GalleryLocalizations.of(context).shrineNextButtonCaption,
+                GalleryLocalizations.of(context)!.shrineNextButtonCaption,
                 style: TextStyle(
                     letterSpacing: letterSpacingOrNone(largeLetterSpacing)),
               ),
@@ -221,7 +220,7 @@ class _CancelAndNextButtons extends StatelessWidget {
 }
 
 class PrimaryColorOverride extends StatelessWidget {
-  const PrimaryColorOverride({Key key, this.color, this.child})
+  const PrimaryColorOverride({Key? key, required this.color, required this.child})
       : super(key: key);
 
   final Color color;

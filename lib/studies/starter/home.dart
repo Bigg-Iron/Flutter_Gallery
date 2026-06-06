@@ -10,7 +10,7 @@ import 'package:gallery/layout/adaptive.dart';
 const appBarDesktopHeight = 128.0;
 
 class HomePage extends StatelessWidget {
-  const HomePage({Key key}) : super(key: key);
+  const HomePage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,20 +26,20 @@ class HomePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              GalleryLocalizations.of(context).starterAppGenericHeadline,
-              style: textTheme.headline3.copyWith(
+              GalleryLocalizations.of(context)!.starterAppGenericHeadline,
+              style: textTheme.displaySmall!.copyWith(
                 color: colorScheme.onSecondary,
               ),
             ),
             const SizedBox(height: 10),
             Text(
-              GalleryLocalizations.of(context).starterAppGenericSubtitle,
-              style: textTheme.subtitle1,
+              GalleryLocalizations.of(context)!.starterAppGenericSubtitle,
+              style: textTheme.titleMedium!,
             ),
             const SizedBox(height: 48),
             Text(
-              GalleryLocalizations.of(context).starterAppGenericBody,
-              style: textTheme.bodyText1,
+              GalleryLocalizations.of(context)!.starterAppGenericBody,
+              style: textTheme.bodyLarge!,
             ),
           ],
         ),
@@ -53,7 +53,7 @@ class HomePage extends StatelessWidget {
           const VerticalDivider(width: 1),
           Expanded(
             child: Scaffold(
-              appBar: const AdaptiveAppBar(
+              appBar: AdaptiveAppBar(
                 isDesktop: true,
               ),
               body: body,
@@ -61,11 +61,11 @@ class HomePage extends StatelessWidget {
                 heroTag: 'Extended Add',
                 onPressed: () {},
                 label: Text(
-                  GalleryLocalizations.of(context).starterAppGenericButton,
+                  GalleryLocalizations.of(context)!.starterAppGenericButton,
                   style: TextStyle(color: colorScheme.onSecondary),
                 ),
                 icon: Icon(Icons.add, color: colorScheme.onSecondary),
-                tooltip: GalleryLocalizations.of(context).starterAppTooltipAdd,
+                tooltip: GalleryLocalizations.of(context)!.starterAppTooltipAdd,
               ),
             ),
           ),
@@ -79,7 +79,7 @@ class HomePage extends StatelessWidget {
         floatingActionButton: FloatingActionButton(
           heroTag: 'Add',
           onPressed: () {},
-          tooltip: GalleryLocalizations.of(context).starterAppTooltipAdd,
+          tooltip: GalleryLocalizations.of(context)!.starterAppTooltipAdd,
           child: Icon(
             Icons.add,
             color: Theme.of(context).colorScheme.onSecondary,
@@ -92,7 +92,7 @@ class HomePage extends StatelessWidget {
 
 class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
   const AdaptiveAppBar({
-    Key key,
+    Key? key,
     this.isDesktop = false,
   }) : super(key: key);
 
@@ -110,7 +110,7 @@ class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: !isDesktop,
       title: isDesktop
           ? null
-          : Text(GalleryLocalizations.of(context).starterAppGenericTitle),
+          : Text(GalleryLocalizations.of(context)!.starterAppGenericTitle),
       bottom: isDesktop
           ? PreferredSize(
               preferredSize: const Size.fromHeight(26),
@@ -118,8 +118,8 @@ class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
                 alignment: AlignmentDirectional.centerStart,
                 margin: const EdgeInsetsDirectional.fromSTEB(72, 0, 0, 22),
                 child: Text(
-                  GalleryLocalizations.of(context).starterAppGenericTitle,
-                  style: themeData.textTheme.headline6.copyWith(
+                  GalleryLocalizations.of(context)!.starterAppGenericTitle,
+                  style: themeData.textTheme.titleLarge!.copyWith(
                     color: themeData.colorScheme.onPrimary,
                   ),
                 ),
@@ -129,17 +129,17 @@ class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         IconButton(
           icon: const Icon(Icons.share),
-          tooltip: GalleryLocalizations.of(context).starterAppTooltipShare,
+          tooltip: GalleryLocalizations.of(context)!.starterAppTooltipShare,
           onPressed: () {},
         ),
         IconButton(
           icon: const Icon(Icons.favorite),
-          tooltip: GalleryLocalizations.of(context).starterAppTooltipFavorite,
+          tooltip: GalleryLocalizations.of(context)!.starterAppTooltipFavorite,
           onPressed: () {},
         ),
         IconButton(
           icon: const Icon(Icons.search),
-          tooltip: GalleryLocalizations.of(context).starterAppTooltipSearch,
+          tooltip: GalleryLocalizations.of(context)!.starterAppTooltipSearch,
           onPressed: () {},
         ),
       ],
@@ -148,7 +148,7 @@ class AdaptiveAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class ListDrawer extends StatefulWidget {
-  const ListDrawer({Key key}) : super(key: key);
+  const ListDrawer({Key? key}) : super(key: key);
 
   @override
   _ListDrawerState createState() => _ListDrawerState();
@@ -168,12 +168,12 @@ class _ListDrawerState extends State<ListDrawer> {
           children: [
             ListTile(
               title: Text(
-                GalleryLocalizations.of(context).starterAppTitle,
-                style: textTheme.headline6,
+                GalleryLocalizations.of(context)!.starterAppTitle,
+                style: textTheme.titleLarge!,
               ),
               subtitle: Text(
-                GalleryLocalizations.of(context).starterAppGenericSubtitle,
-                style: textTheme.bodyText2,
+                GalleryLocalizations.of(context)!.starterAppGenericSubtitle,
+                style: textTheme.bodyMedium!,
               ),
             ),
             const Divider(),
@@ -183,7 +183,7 @@ class _ListDrawerState extends State<ListDrawer> {
                 selected: i == selectedItem,
                 leading: const Icon(Icons.favorite),
                 title: Text(
-                  GalleryLocalizations.of(context).starterAppDrawerItem(i + 1),
+                  GalleryLocalizations.of(context)!.starterAppDrawerItem(i + 1),
                 ),
                 onTap: () {
                   setState(() {

@@ -9,7 +9,7 @@ import 'package:gallery/l10n/gallery_localizations.dart';
 // BEGIN fadeScaleTransitionDemo
 
 class FadeScaleTransitionDemo extends StatefulWidget {
-  const FadeScaleTransitionDemo({Key key}) : super(key: key);
+  const FadeScaleTransitionDemo({Key? key}) : super(key: key);
 
   @override
   _FadeScaleTransitionDemoState createState() =>
@@ -18,7 +18,7 @@ class FadeScaleTransitionDemo extends StatefulWidget {
 
 class _FadeScaleTransitionDemoState extends State<FadeScaleTransitionDemo>
     with SingleTickerProviderStateMixin {
-  AnimationController _controller;
+  late AnimationController _controller;
 
   @override
   void initState() {
@@ -53,7 +53,7 @@ class _FadeScaleTransitionDemoState extends State<FadeScaleTransitionDemo>
         return false;
     }
     assert(false);
-    return null;
+    return false;
   }
 
   Widget _showExampleAlertDialog() {
@@ -65,7 +65,7 @@ class _FadeScaleTransitionDemoState extends State<FadeScaleTransitionDemo>
 
   @override
   Widget build(BuildContext context) {
-    final localizations = GalleryLocalizations.of(context);
+    final localizations = GalleryLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
@@ -77,7 +77,7 @@ class _FadeScaleTransitionDemoState extends State<FadeScaleTransitionDemo>
               '(${localizations.demoFadeScaleDemoInstructions})',
               style: Theme.of(context)
                   .textTheme
-                  .subtitle2
+                  .titleSmall!
                   .copyWith(color: Colors.white),
             ),
           ],
@@ -143,7 +143,7 @@ class _FadeScaleTransitionDemoState extends State<FadeScaleTransitionDemo>
 class _ExampleAlertDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final localizations = GalleryLocalizations.of(context);
+    final localizations = GalleryLocalizations.of(context)!;
 
     return AlertDialog(
       content: Text(localizations.demoFadeScaleAlertDialogHeader),

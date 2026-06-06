@@ -4,9 +4,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:gallery/data/gallery_options.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/adaptive.dart';
 import 'package:gallery/layout/image_placeholder.dart';
 import 'package:gallery/studies/crane/backlayer.dart';
@@ -19,11 +19,11 @@ import 'package:gallery/studies/crane/model/destination.dart';
 
 class _FrontLayer extends StatefulWidget {
   const _FrontLayer({
-    Key key,
-    this.title,
-    this.index,
-    this.mobileTopOffset,
-    this.restorationId,
+    Key? key,
+    required this.title,
+    required this.index,
+    required this.mobileTopOffset,
+    required this.restorationId,
   }) : super(key: key);
 
   final String title;
@@ -36,7 +36,7 @@ class _FrontLayer extends StatefulWidget {
 }
 
 class _FrontLayerState extends State<_FrontLayer> {
-  List<Destination> destinations;
+  late List<Destination> destinations;
 
   static const frontLayerBorderRadius = 16.0;
   static const bottomPadding = EdgeInsets.only(bottom: 120);
@@ -44,14 +44,6 @@ class _FrontLayerState extends State<_FrontLayer> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // We use didChangeDependencies because the initialization involves an
-    // InheritedWidget (for localization). However, we don't need to get
-    // destinations again when, say, resizing the window.
-    if (destinations == null) {
-      if (widget.index == 0) destinations = getFlyDestinations(context);
-      if (widget.index == 1) destinations = getSleepDestinations(context);
-      if (widget.index == 2) destinations = getEatDestinations(context);
-    }
   }
 
   Widget _header() {
@@ -62,7 +54,7 @@ class _FrontLayerState extends State<_FrontLayer> {
       ),
       child: Text(
         widget.title,
-        style: Theme.of(context).textTheme.subtitle2,
+        style: Theme.of(context).textTheme.titleSmall,
       ),
     );
   }
@@ -95,28 +87,44 @@ class _FrontLayerState extends State<_FrontLayer> {
               ),
             ),
           ),
-          child: StaggeredGridView.countBuilder(
+          child: CustomScrollView(
             key: ValueKey('CraneListView-${widget.index}'),
             restorationId: widget.restorationId,
-            crossAxisCount: crossAxisCount,
-            crossAxisSpacing: 16.0,
-            padding: isDesktop
-                ? EdgeInsets.symmetric(
-                        horizontal:
-                            isSmallDesktop ? appPaddingSmall : appPaddingLarge)
-                    .add(bottomPadding)
-                : const EdgeInsets.symmetric(horizontal: 20).add(bottomPadding),
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return _header();
-              } else {
-                return DestinationCard(destination: destinations[index]);
-              }
-            },
-            staggeredTileBuilder: (index) => index == 0
-                ? StaggeredTile.fit(crossAxisCount)
-                : const StaggeredTile.fit(1),
-            itemCount: destinations.length,
+            slivers: [
+              SliverPadding(
+                padding: isDesktop
+                    ? EdgeInsets.symmetric(
+                            horizontal: isSmallDesktop
+                                ? appPaddingSmall
+                                : appPaddingLarge)
+                        .add(bottomPadding)
+                    : const EdgeInsets.symmetric(horizontal: 20)
+                        .add(bottomPadding),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([_header()]),
+                ),
+              ),
+              SliverPadding(
+                padding: isDesktop
+                    ? EdgeInsets.symmetric(
+                            horizontal: isSmallDesktop
+                                ? appPaddingSmall
+                                : appPaddingLarge)
+                        .add(bottomPadding)
+                    : const EdgeInsets.symmetric(horizontal: 20)
+                        .add(bottomPadding),
+                sliver: SliverMasonryGrid.count(
+                  crossAxisCount: crossAxisCount,
+                  crossAxisSpacing: 16.0,
+                  childCount: destinations.length > 0
+                      ? destinations.length - 1
+                      : 0,
+                  itemBuilder: (context, index) {
+                    return DestinationCard(destination: destinations[index + 1]);
+                  },
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -137,16 +145,12 @@ class Backdrop extends StatefulWidget {
   final Widget backTitle;
 
   const Backdrop({
-    Key key,
-    @required this.frontLayer,
-    @required this.backLayerItems,
-    @required this.frontTitle,
-    @required this.backTitle,
-  })  : assert(frontLayer != null),
-        assert(backLayerItems != null),
-        assert(frontTitle != null),
-        assert(backTitle != null),
-        super(key: key);
+    Key? key,
+    required this.frontLayer,
+    required this.backLayerItems,
+    required this.frontTitle,
+    required this.backTitle,
+  })  : super(key: key);
 
   @override
   _BackdropState createState() => _BackdropState();
@@ -155,10 +159,10 @@ class Backdrop extends StatefulWidget {
 class _BackdropState extends State<Backdrop>
     with TickerProviderStateMixin, RestorationMixin {
   final RestorableInt tabIndex = RestorableInt(0);
-  TabController _tabController;
-  Animation<Offset> _flyLayerHorizontalOffset;
-  Animation<Offset> _sleepLayerHorizontalOffset;
-  Animation<Offset> _eatLayerHorizontalOffset;
+  late TabController _tabController;
+  late Animation<Offset> _flyLayerHorizontalOffset;
+  late Animation<Offset> _sleepLayerHorizontalOffset;
+  late Animation<Offset> _eatLayerHorizontalOffset;
 
   // How much the 'sleep' front layer is vertically offset relative to other
   // front layers, in pixels, with the mobile layout.
@@ -168,7 +172,7 @@ class _BackdropState extends State<Backdrop>
   String get restorationId => 'tab_non_scrollable_demo';
 
   @override
-  void restoreState(RestorationBucket oldBucket, bool initialRestore) {
+  void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
     registerForRestoration(tabIndex, 'tab_index');
     _tabController.index = tabIndex.value;
   }
@@ -186,13 +190,13 @@ class _BackdropState extends State<Backdrop>
     });
 
     // Offsets to create a horizontal gap between front layers.
-    _flyLayerHorizontalOffset = _tabController.animation.drive(
+    _flyLayerHorizontalOffset = _tabController.animation!.drive(
         Tween<Offset>(begin: const Offset(0, 0), end: const Offset(-0.05, 0)));
 
-    _sleepLayerHorizontalOffset = _tabController.animation.drive(
+    _sleepLayerHorizontalOffset = _tabController.animation!.drive(
         Tween<Offset>(begin: const Offset(0.05, 0), end: const Offset(0, 0)));
 
-    _eatLayerHorizontalOffset = _tabController.animation.drive(Tween<Offset>(
+    _eatLayerHorizontalOffset = _tabController.animation!.drive(Tween<Offset>(
         begin: const Offset(0.10, 0), end: const Offset(0.05, 0)));
   }
 
@@ -263,7 +267,7 @@ class _BackdropState extends State<Backdrop>
                           SlideTransition(
                             position: _flyLayerHorizontalOffset,
                             child: _FrontLayer(
-                              title: GalleryLocalizations.of(context)
+                              title: GalleryLocalizations.of(context)!
                                   .craneFlySubhead,
                               index: 0,
                               mobileTopOffset: _sleepLayerTopOffset,
@@ -273,7 +277,7 @@ class _BackdropState extends State<Backdrop>
                           SlideTransition(
                             position: _sleepLayerHorizontalOffset,
                             child: _FrontLayer(
-                              title: GalleryLocalizations.of(context)
+                              title: GalleryLocalizations.of(context)!
                                   .craneSleepSubhead,
                               index: 1,
                               mobileTopOffset: 0,
@@ -283,7 +287,7 @@ class _BackdropState extends State<Backdrop>
                           SlideTransition(
                             position: _eatLayerHorizontalOffset,
                             child: _FrontLayer(
-                              title: GalleryLocalizations.of(context)
+                              title: GalleryLocalizations.of(context)!
                                   .craneEatSubhead,
                               index: 2,
                               mobileTopOffset: _sleepLayerTopOffset,
@@ -308,7 +312,7 @@ class CraneAppBar extends StatefulWidget {
   final Function(int) tabHandler;
   final TabController tabController;
 
-  const CraneAppBar({Key key, this.tabHandler, this.tabController})
+  const CraneAppBar({Key? key, required this.tabHandler, required this.tabController})
       : super(key: key);
 
   @override
@@ -332,7 +336,7 @@ class _CraneAppBarState extends State<CraneAppBar> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const ExcludeSemantics(
+            ExcludeSemantics(
               child: FadeInImagePlaceholder(
                 image: AssetImage(
                   'crane/logo/logo.png',
@@ -348,7 +352,7 @@ class _CraneAppBarState extends State<CraneAppBar> {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsetsDirectional.only(start: 24),
+                padding: EdgeInsetsDirectional.only(start: 24),
                 child: Theme(
                   data: Theme.of(context).copyWith(
                     splashColor: Colors.transparent,
@@ -360,20 +364,20 @@ class _CraneAppBarState extends State<CraneAppBar> {
                     ),
                     controller: widget.tabController,
                     labelPadding: isDesktop
-                        ? const EdgeInsets.symmetric(horizontal: 32)
+                        ? EdgeInsets.symmetric(horizontal: 32)
                         : EdgeInsets.zero,
                     isScrollable: isDesktop, // left-align tabs on desktop
-                    labelStyle: Theme.of(context).textTheme.button,
+                    labelStyle: Theme.of(context).textTheme.labelLarge,
                     labelColor: cranePrimaryWhite,
-                    unselectedLabelColor: cranePrimaryWhite.withOpacity(.6),
+                    unselectedLabelColor: cranePrimaryWhite.withValues(alpha: .6),
                     onTap: (index) => widget.tabController.animateTo(
                       index,
                       duration: const Duration(milliseconds: 300),
                     ),
                     tabs: [
-                      Tab(text: GalleryLocalizations.of(context).craneFly),
-                      Tab(text: GalleryLocalizations.of(context).craneSleep),
-                      Tab(text: GalleryLocalizations.of(context).craneEat),
+                      Tab(text: GalleryLocalizations.of(context)!.craneFly),
+                      Tab(text: GalleryLocalizations.of(context)!.craneSleep),
+                      Tab(text: GalleryLocalizations.of(context)!.craneEat),
                     ],
                   ),
                 ),

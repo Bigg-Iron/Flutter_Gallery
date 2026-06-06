@@ -15,7 +15,7 @@ void main(List<String> args) => grind(args);
 Future<void> pubGet({String directory}) async {
   await _runProcess(
     'flutter',
-    ['pub', 'get', if (directory != null) directory],
+    ['pub', 'get', directory],
   );
 }
 

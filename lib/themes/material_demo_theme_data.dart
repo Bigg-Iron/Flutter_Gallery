@@ -7,37 +7,31 @@ import 'package:flutter/material.dart';
 
 class MaterialDemoThemeData {
   static final themeData = ThemeData(
-    colorScheme: _colorScheme,
     appBarTheme: AppBarTheme(
-      color: _colorScheme.primary,
+      backgroundColor: _colorScheme.primary,
       iconTheme: IconThemeData(color: _colorScheme.onPrimary),
     ),
-    bottomAppBarTheme: BottomAppBarTheme(
+    bottomAppBarTheme: BottomAppBarThemeData(
       color: _colorScheme.primary,
     ),
-    canvasColor: _colorScheme.background,
-    toggleableActiveColor: _colorScheme.primary,
+    canvasColor: _colorScheme.surface,
+
     highlightColor: Colors.transparent,
-    indicatorColor: _colorScheme.onPrimary,
     primaryColor: _colorScheme.primary,
-    backgroundColor: Colors.white,
-    scaffoldBackgroundColor: _colorScheme.background,
+    scaffoldBackgroundColor: _colorScheme.surface,
     snackBarTheme: const SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
     ),
     typography: Typography.material2018(
       platform: defaultTargetPlatform,
-    ),
+    ), colorScheme: _colorScheme.copyWith(surface: Colors.white), tabBarTheme: TabBarThemeData(indicatorColor: _colorScheme.onPrimary),
   );
 
   static const _colorScheme = ColorScheme(
     primary: Color(0xFF6200EE),
-    primaryVariant: Color(0xFF6200EE),
+    primaryContainer: Color(0xFF6200EE),
     secondary: Color(0xFFFF5722),
-    secondaryVariant: Color(0xFFFF5722),
-    background: Colors.white,
     surface: Color(0xFFF2F2F2),
-    onBackground: Colors.black,
     onSurface: Colors.black,
     error: Colors.red,
     onError: Colors.white,
