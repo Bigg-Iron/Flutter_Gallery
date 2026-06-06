@@ -81,7 +81,7 @@ Future<void> generateXmlFromArb({
     final resourceId = key.substring(1);
     final name = _escapeXml(resourceId);
     final metaInfo = bundle[key] as Map<String, dynamic>;
-    assert(metaInfo != null && metaInfo['description'] != null);
+    assert(metaInfo['description'] != null);
     var description = _escapeXml(metaInfo['description'] as String);
 
     if (metaInfo.containsKey('plural')) {

@@ -3,7 +3,7 @@ import 'package:gallery/studies/reply/model/email_store.dart';
 import 'package:provider/provider.dart';
 
 class ComposePage extends StatelessWidget {
-  const ComposePage({Key key}) : super(key: key);
+  const ComposePage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +55,7 @@ class ComposePage extends StatelessWidget {
                         hintText: 'New Message...',
                       ),
                       autofocus: false,
-                      style: Theme.of(context).textTheme.bodyText2,
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
                 ],
@@ -69,7 +69,7 @@ class ComposePage extends StatelessWidget {
 }
 
 class _SubjectRow extends StatefulWidget {
-  const _SubjectRow({@required this.subject}) : assert(subject != null);
+  const _SubjectRow({required this.subject});
 
   final String subject;
   @override
@@ -77,7 +77,7 @@ class _SubjectRow extends StatefulWidget {
 }
 
 class _SubjectRowState extends State<_SubjectRow> {
-  TextEditingController _subjectController;
+  late TextEditingController _subjectController;
 
   @override
   void initState() {
@@ -114,11 +114,11 @@ class _SubjectRowState extends State<_SubjectRow> {
               controller: _subjectController,
               maxLines: 1,
               autofocus: false,
-              style: theme.textTheme.headline6,
+              style: theme.textTheme.titleLarge,
               decoration: InputDecoration.collapsed(
                 hintText: 'Subject',
-                hintStyle: theme.textTheme.headline6.copyWith(
-                  color: theme.colorScheme.primary.withOpacity(0.5),
+                hintStyle: theme.textTheme.titleLarge!.copyWith(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.5),
                 ),
               ),
             ),
@@ -143,8 +143,7 @@ class _SubjectRowState extends State<_SubjectRow> {
 }
 
 class _SenderAddressRow extends StatefulWidget {
-  const _SenderAddressRow({@required this.senderEmail})
-      : assert(senderEmail != null);
+  const _SenderAddressRow({required this.senderEmail});
 
   final String senderEmail;
 
@@ -153,7 +152,7 @@ class _SenderAddressRow extends StatefulWidget {
 }
 
 class __SenderAddressRowState extends State<_SenderAddressRow> {
-  String senderEmail;
+  late String senderEmail;
 
   @override
   void initState() {
@@ -182,14 +181,14 @@ class __SenderAddressRowState extends State<_SenderAddressRow> {
           value: accounts[0],
           child: Text(
             accounts[0],
-            style: textTheme.bodyText2,
+            style: textTheme.bodyMedium,
           ),
         ),
         PopupMenuItem<String>(
           value: accounts[1],
           child: Text(
             accounts[1],
-            style: textTheme.bodyText2,
+            style: textTheme.bodyMedium,
           ),
         ),
       ],
@@ -206,7 +205,7 @@ class __SenderAddressRowState extends State<_SenderAddressRow> {
             Expanded(
               child: Text(
                 senderEmail,
-                style: textTheme.bodyText2,
+                style: textTheme.bodyMedium,
               ),
             ),
             Icon(
@@ -222,10 +221,9 @@ class __SenderAddressRowState extends State<_SenderAddressRow> {
 
 class _RecipientsRow extends StatelessWidget {
   const _RecipientsRow({
-    @required this.recipients,
-    @required this.avatar,
-  })  : assert(recipients != null),
-        assert(avatar != null);
+    required this.recipients,
+    required this.avatar,
+  });
 
   final String recipients;
   final String avatar;

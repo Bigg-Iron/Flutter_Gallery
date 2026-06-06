@@ -209,7 +209,6 @@ class GalleryAutomator {
         break;
       }
     }
-    assert(firstUntestedDemo != null);
 
     // Open and close the demo twice to warm up.
     for (var i = 0; i < 2; ++i) {

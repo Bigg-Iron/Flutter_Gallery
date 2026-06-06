@@ -3,14 +3,14 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
 import 'package:gallery/data/gallery_options.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:intl/intl.dart';
 
 // BEGIN dataTableDemo
 
 class DataTableDemo extends StatefulWidget {
-  const DataTableDemo({Key key}) : super(key: key);
+  const DataTableDemo({Key? key}) : super(key: key);
 
   @override
   _DataTableDemoState createState() => _DataTableDemoState();
@@ -40,7 +40,7 @@ class _RestorableDessertSelections extends RestorableProperty<Set<int>> {
   Set<int> createDefaultValue() => _dessertSelections;
 
   @override
-  Set<int> fromPrimitives(Object data) {
+  Set<int> fromPrimitives(Object? data) {
     final selectedItemIndices = data as List<dynamic>;
     _dessertSelections = {
       ...selectedItemIndices.map<int>((dynamic id) => id as int),
@@ -65,13 +65,13 @@ class _DataTableDemoState extends State<DataTableDemo> with RestorationMixin {
       RestorableInt(PaginatedDataTable.defaultRowsPerPage);
   final RestorableBool _sortAscending = RestorableBool(true);
   final RestorableIntN _sortColumnIndex = RestorableIntN(null);
-  _DessertDataSource _dessertsDataSource;
+  late _DessertDataSource _dessertsDataSource;
 
   @override
   String get restorationId => 'data_table_demo';
 
   @override
-  void restoreState(RestorationBucket oldBucket, bool initialRestore) {
+  void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
     registerForRestoration(_dessertSelections, 'selected_row_indices');
     registerForRestoration(_rowIndex, 'current_row_index');
     registerForRestoration(_rowsPerPage, 'rows_per_page');
@@ -144,7 +144,7 @@ class _DataTableDemoState extends State<DataTableDemo> with RestorationMixin {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = GalleryLocalizations.of(context);
+    final localizations = GalleryLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -160,7 +160,7 @@ class _DataTableDemoState extends State<DataTableDemo> with RestorationMixin {
               rowsPerPage: _rowsPerPage.value,
               onRowsPerPageChanged: (value) {
                 setState(() {
-                  _rowsPerPage.value = value;
+                  _rowsPerPage.value = value ?? _rowsPerPage.value;
                 });
               },
               initialFirstRowIndex: _rowIndex.value,
@@ -255,7 +255,7 @@ class _Dessert {
 
 class _DessertDataSource extends DataTableSource {
   _DessertDataSource(this.context) {
-    final localizations = GalleryLocalizations.of(context);
+    final localizations = GalleryLocalizations.of(context)!;
     _desserts = <_Dessert>[
       _Dessert(
         localizations.dataTableRowFrozenYogurt,
@@ -601,7 +601,7 @@ class _DessertDataSource extends DataTableSource {
   }
 
   final BuildContext context;
-  List<_Dessert> _desserts;
+  late List<_Dessert> _desserts;
 
   void _sort<T>(Comparable<T> Function(_Dessert d) getField, bool ascending) {
     _desserts.sort((a, b) {
@@ -630,7 +630,7 @@ class _DessertDataSource extends DataTableSource {
   }
 
   @override
-  DataRow getRow(int index) {
+  DataRow? getRow(int index) {
     final format = NumberFormat.decimalPercentPattern(
       locale: GalleryOptions.of(context).locale.toString(),
       decimalDigits: 0,
@@ -643,9 +643,9 @@ class _DessertDataSource extends DataTableSource {
       selected: dessert.selected,
       onSelectChanged: (value) {
         if (dessert.selected != value) {
-          _selectedCount += value ? 1 : -1;
+          _selectedCount += (value ?? false) ? 1 : -1;
           assert(_selectedCount >= 0);
-          dessert.selected = value;
+          dessert.selected = value ?? false;
           notifyListeners();
         }
       },
@@ -671,11 +671,12 @@ class _DessertDataSource extends DataTableSource {
   @override
   int get selectedRowCount => _selectedCount;
 
-  void _selectAll(bool checked) {
+  void _selectAll(bool? checked) {
+    final isChecked = checked ?? false;
     for (final dessert in _desserts) {
-      dessert.selected = checked;
+      dessert.selected = isChecked;
     }
-    _selectedCount = checked ? _desserts.length : 0;
+    _selectedCount = isChecked ? _desserts.length : 0;
     notifyListeners();
   }
 }

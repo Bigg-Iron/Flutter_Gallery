@@ -13,9 +13,8 @@ import 'package:gallery/studies/crane/model/destination.dart';
 const mobileThumbnailSize = 60.0;
 
 class DestinationCard extends StatelessWidget {
-  const DestinationCard({Key key, @required this.destination})
-      : assert(destination != null),
-        super(key: key);
+  const DestinationCard({Key? key, required this.destination})
+      : super(key: key);
   final Destination destination;
 
   @override
@@ -39,13 +38,13 @@ class DestinationCard extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 20, bottom: 10),
                     child: Text(
                       destination.destination,
-                      style: textTheme.subtitle1,
+                      style: textTheme.titleMedium,
                     ),
                   ),
                   Text(
                     destination.subtitle(context),
                     semanticsLabel: destination.subtitleSemantics(context),
-                    style: textTheme.subtitle2,
+                    style: textTheme.titleSmall,
                   ),
                 ],
               ),
@@ -65,11 +64,11 @@ class DestinationCard extends StatelessWidget {
                   ),
                 ),
                 title:
-                    Text(destination.destination, style: textTheme.subtitle1),
+                    Text(destination.destination, style: textTheme.titleMedium),
                 subtitle: Text(
                   destination.subtitle(context),
                   semanticsLabel: destination.subtitleSemantics(context),
-                  style: textTheme.subtitle2,
+                  style: textTheme.titleSmall,
                 ),
               ),
               const Divider(thickness: 1),
@@ -78,7 +77,7 @@ class DestinationCard extends StatelessWidget {
 
     return HighlightFocus(
       debugLabel: 'DestinationCard: ${destination.destination}',
-      highlightColor: Colors.red.withOpacity(0.5),
+      highlightColor: Colors.red.withValues(alpha: 0.5),
       onPressed: () {},
       child: card,
     );
@@ -86,8 +85,7 @@ class DestinationCard extends StatelessWidget {
 }
 
 class _DestinationImage extends StatelessWidget {
-  const _DestinationImage({@required this.destination})
-      : assert(destination != null);
+  const _DestinationImage({required this.destination});
   final Destination destination;
 
   @override
@@ -107,7 +105,7 @@ class _DestinationImage extends StatelessWidget {
           height: isDesktop ? null : mobileThumbnailSize,
           placeholder: LayoutBuilder(builder: (context, constraints) {
             return Container(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               width: constraints.maxWidth,
               height: constraints.maxWidth / destination.imageAspectRatio,
             );

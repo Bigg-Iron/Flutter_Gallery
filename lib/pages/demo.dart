@@ -8,13 +8,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
 import 'package:gallery/codeviewer/code_displayer.dart';
 import 'package:gallery/codeviewer/code_style.dart';
 import 'package:gallery/constants.dart';
 import 'package:gallery/data/demos.dart';
 import 'package:gallery/data/gallery_options.dart';
 import 'package:gallery/feature_discovery/feature_discovery.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/adaptive.dart';
 import 'package:gallery/pages/splash.dart';
 import 'package:gallery/themes/gallery_theme_data.dart';
@@ -32,19 +32,19 @@ enum _DemoState {
 
 class DemoPage extends StatefulWidget {
   const DemoPage({
-    Key key,
-    @required this.slug,
+    Key? key,
+    this.slug,
   }) : super(key: key);
 
   static const String baseRoute = '/demo';
-  final String slug;
+  final String? slug;
 
   @override
   _DemoPageState createState() => _DemoPageState();
 }
 
 class _DemoPageState extends State<DemoPage> {
-  Map<String, GalleryDemo> slugToDemoMap;
+  late Map<String, GalleryDemo> slugToDemoMap;
 
   @override
   void didChangeDependencies() {
@@ -58,23 +58,24 @@ class _DemoPageState extends State<DemoPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.slug == null || !slugToDemoMap.containsKey(widget.slug)) {
+    final slug = widget.slug ?? '';
+    if (!slugToDemoMap.containsKey(slug)) {
       // Return to root if invalid slug.
       Navigator.of(context).pop();
     }
     return ScaffoldMessenger(
         child: GalleryDemoPage(
-      restorationId: widget.slug,
-      demo: slugToDemoMap[widget.slug],
+      restorationId: slug,
+      demo: slugToDemoMap[slug]!,
     ));
   }
 }
 
 class GalleryDemoPage extends StatefulWidget {
   const GalleryDemoPage({
-    Key key,
-    @required this.restorationId,
-    @required this.demo,
+    Key? key,
+    required this.restorationId,
+    required this.demo,
   }) : super(key: key);
 
   final String restorationId;
@@ -89,26 +90,26 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
   final RestorableInt _demoStateIndex = RestorableInt(_DemoState.normal.index);
   final RestorableInt _configIndex = RestorableInt(0);
 
-  bool _isDesktop;
+  late bool _isDesktop;
   bool _showFeatureHighlight = true;
-  int _demoViewedCount;
+  late int _demoViewedCount;
 
-  AnimationController _codeBackgroundColorController;
+  late AnimationController _codeBackgroundColorController;
 
   @override
   String get restorationId => widget.restorationId;
 
   @override
-  void restoreState(RestorationBucket oldBucket, bool initialRestore) {
+  void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
     registerForRestoration(_demoStateIndex, 'demo_state');
     registerForRestoration(_configIndex, 'configuration_index');
   }
 
   GalleryDemoConfiguration get _currentConfig {
-    return widget.demo.configurations[_configIndex.value];
+    return widget.demo.configurations![_configIndex.value];
   }
 
-  bool get _hasOptions => widget.demo.configurations.length > 1;
+  bool get _hasOptions => (widget.demo.configurations?.length ?? 0) > 1;
 
   bool get _isSupportedSharedPreferencesPlatform =>
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
@@ -119,9 +120,8 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
     return _showFeatureHighlight &&
         _isSupportedSharedPreferencesPlatform &&
         !isDisplayDesktop(context) &&
-        !GalleryOptions.of(context).isTestMode &&
-        (_demoViewedCount != null &&
-            (_demoViewedCount == 0 || _demoViewedCount == 3));
+        !(GalleryOptions.of(context).isTestMode ?? false) &&
+        ((_demoViewedCount == 0 || _demoViewedCount == 3));
   }
 
   @override
@@ -183,10 +183,7 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
   }
 
   Future<void> _showDocumentation(BuildContext context) async {
-    final url = _currentConfig.documentationUrl;
-    if (url == null) {
-      return;
-    }
+    final url = _currentConfig.documentationUrl ?? '';
 
     if (await canLaunch(url)) {
       await launch(url);
@@ -195,7 +192,7 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
         context: context,
         builder: (context) {
           return SimpleDialog(
-            title: Text(GalleryLocalizations.of(context).demoInvalidURL),
+            title: Text(GalleryLocalizations.of(context)!.demoInvalidURL),
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -256,8 +253,8 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
         if (_hasOptions)
           IconButton(
             icon: FeatureDiscovery(
-              title: GalleryLocalizations.of(context).demoOptionsFeatureTitle,
-              description: GalleryLocalizations.of(context)
+              title: GalleryLocalizations.of(context)!.demoOptionsFeatureTitle,
+              description: GalleryLocalizations.of(context)!
                   .demoOptionsFeatureDescription,
               showOverlay: _showFeatureHighlightForPlatform(context),
               color: colorScheme.primary,
@@ -279,12 +276,12 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
                     : iconColor,
               ),
             ),
-            tooltip: GalleryLocalizations.of(context).demoOptionsTooltip,
+            tooltip: GalleryLocalizations.of(context)!.demoOptionsTooltip,
             onPressed: () => _handleTap(_DemoState.options),
           ),
         IconButton(
           icon: const Icon(Icons.info),
-          tooltip: GalleryLocalizations.of(context).demoInfoTooltip,
+          tooltip: GalleryLocalizations.of(context)!.demoInfoTooltip,
           color: currentDemoState == _DemoState.info
               ? selectedIconColor
               : iconColor,
@@ -292,7 +289,7 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
         ),
         IconButton(
           icon: const Icon(Icons.code),
-          tooltip: GalleryLocalizations.of(context).demoCodeTooltip,
+          tooltip: GalleryLocalizations.of(context)!.demoCodeTooltip,
           color: currentDemoState == _DemoState.code
               ? selectedIconColor
               : iconColor,
@@ -300,14 +297,14 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
         ),
         IconButton(
           icon: const Icon(Icons.library_books),
-          tooltip: GalleryLocalizations.of(context).demoDocumentationTooltip,
+          tooltip: GalleryLocalizations.of(context)!.demoDocumentationTooltip,
           color: iconColor,
           onPressed: () => _showDocumentation(context),
         ),
         if (isDesktop)
           IconButton(
             icon: const Icon(Icons.fullscreen),
-            tooltip: GalleryLocalizations.of(context).demoFullscreenTooltip,
+            tooltip: GalleryLocalizations.of(context)!.demoFullscreenTooltip,
             color: currentDemoState == _DemoState.fullscreen
                 ? selectedIconColor
                 : iconColor,
@@ -333,7 +330,7 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
         section = _DemoSectionOptions(
           maxHeight: maxSectionHeight,
           maxWidth: maxSectionWidth,
-          configurations: widget.demo.configurations,
+          configurations: widget.demo.configurations ?? [],
           configIndex: _configIndex.value,
           onConfigChanged: (index) {
             setStateAndUpdate(() {
@@ -349,8 +346,8 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
         section = _DemoSectionInfo(
           maxHeight: maxSectionHeight,
           maxWidth: maxSectionWidth,
-          title: _currentConfig.title,
-          description: _currentConfig.description,
+          title: _currentConfig.title ?? '',
+          description: _currentConfig.description ?? '',
         );
         break;
       case _DemoState.code:
@@ -369,7 +366,7 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
           child: _DemoSectionCode(
             maxHeight: maxSectionHeight,
             codeWidget: CodeDisplayPage(
-              _currentConfig.code,
+              _currentConfig.code!,
             ),
           ),
         );
@@ -383,7 +380,7 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
     Widget demoContent = ScaffoldMessenger(
       child: DemoWrapper(
         height: contentHeight,
-        buildRoute: _currentConfig.buildRoute,
+        buildRoute: _currentConfig.buildRoute!,
       ),
     );
     if (isDesktop) {
@@ -455,6 +452,7 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
 
             switch (GalleryOptions.of(context).themeMode) {
               case ThemeMode.system:
+              case null:
                 themeBrightness = MediaQuery.of(context).platformBrightness;
                 break;
               case ThemeMode.light:
@@ -498,13 +496,13 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
             }
 
             return Container(
-              color: colorScheme.background,
+              color: colorScheme.surface,
               child: contents,
             );
           });
     } else {
       page = Container(
-        color: colorScheme.background,
+        color: colorScheme.surface,
         child: ApplyTextOptions(
           child: Scaffold(
             appBar: appBar,
@@ -532,12 +530,12 @@ class _GalleryDemoPageState extends State<GalleryDemoPage>
 
 class _DemoSectionOptions extends StatelessWidget {
   const _DemoSectionOptions({
-    Key key,
-    this.maxHeight,
-    this.maxWidth,
-    this.configurations,
-    this.configIndex,
-    this.onConfigChanged,
+    Key? key,
+    required this.maxHeight,
+    required this.maxWidth,
+    required this.configurations,
+    required this.configIndex,
+    required this.onConfigChanged,
   }) : super(key: key);
 
   final double maxHeight;
@@ -566,8 +564,8 @@ class _DemoSectionOptions extends StatelessWidget {
                 end: 24,
               ),
               child: Text(
-                GalleryLocalizations.of(context).demoOptionsTooltip,
-                style: textTheme.headline4.apply(
+                GalleryLocalizations.of(context)!.demoOptionsTooltip,
+                style: textTheme.headlineMedium!.apply(
                   color: colorScheme.onSurface,
                   fontSizeDelta:
                       isDisplayDesktop(context) ? desktopDisplay1FontDelta : 0,
@@ -585,7 +583,7 @@ class _DemoSectionOptions extends StatelessWidget {
                 children: [
                   for (final configuration in configurations)
                     _DemoSectionOptionsItem(
-                      title: configuration.title,
+                      title: configuration.title ?? '',
                       isSelected: configuration == configurations[configIndex],
                       onTap: () {
                         onConfigChanged(configurations.indexOf(configuration));
@@ -604,10 +602,10 @@ class _DemoSectionOptions extends StatelessWidget {
 
 class _DemoSectionOptionsItem extends StatelessWidget {
   const _DemoSectionOptionsItem({
-    Key key,
-    this.title,
-    this.isSelected,
-    this.onTap,
+    Key? key,
+    required this.title,
+    required this.isSelected,
+    required this.onTap,
   }) : super(key: key);
 
   final String title;
@@ -627,7 +625,7 @@ class _DemoSectionOptionsItem extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
           child: Text(
             title,
-            style: Theme.of(context).textTheme.bodyText2.apply(
+            style: Theme.of(context).textTheme.bodyMedium!.apply(
                   color:
                       isSelected ? colorScheme.primary : colorScheme.onSurface,
                 ),
@@ -640,11 +638,11 @@ class _DemoSectionOptionsItem extends StatelessWidget {
 
 class _DemoSectionInfo extends StatelessWidget {
   const _DemoSectionInfo({
-    Key key,
-    this.maxHeight,
-    this.maxWidth,
-    this.title,
-    this.description,
+    Key? key,
+    required this.maxHeight,
+    required this.maxWidth,
+    required this.title,
+    required this.description,
   }) : super(key: key);
 
   final double maxHeight;
@@ -674,7 +672,7 @@ class _DemoSectionInfo extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: textTheme.headline4.apply(
+                style: textTheme.headlineMedium!.apply(
                   color: colorScheme.onSurface,
                   fontSizeDelta:
                       isDisplayDesktop(context) ? desktopDisplay1FontDelta : 0,
@@ -683,7 +681,7 @@ class _DemoSectionInfo extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 description,
-                style: textTheme.bodyText2.apply(color: colorScheme.onSurface),
+                style: textTheme.bodyMedium!.apply(color: colorScheme.onSurface),
               ),
             ],
           ),
@@ -695,9 +693,9 @@ class _DemoSectionInfo extends StatelessWidget {
 
 class DemoWrapper extends StatelessWidget {
   const DemoWrapper({
-    Key key,
-    @required this.height,
-    @required this.buildRoute,
+    Key? key,
+    required this.height,
+    required this.buildRoute,
   }) : super(key: key);
 
   final double height;
@@ -733,9 +731,9 @@ class DemoWrapper extends StatelessWidget {
 
 class _DemoSectionCode extends StatelessWidget {
   const _DemoSectionCode({
-    Key key,
-    this.maxHeight,
-    this.codeWidget,
+    Key? key,
+    required this.maxHeight,
+    required this.codeWidget,
   }) : super(key: key);
 
   final double maxHeight;
@@ -761,7 +759,7 @@ class _DemoSectionCode extends StatelessWidget {
 }
 
 class CodeDisplayPage extends StatelessWidget {
-  const CodeDisplayPage(this.code, {Key key}) : super(key: key);
+  const CodeDisplayPage(this.code, {Key? key}) : super(key: key);
 
   final CodeDisplayer code;
 
@@ -776,7 +774,7 @@ class CodeDisplayPage extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            GalleryLocalizations.of(context)
+            GalleryLocalizations.of(context)!
                 .demoCodeViewerCopiedToClipboardMessage,
           ),
         ),
@@ -787,7 +785,7 @@ class CodeDisplayPage extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            GalleryLocalizations.of(context)
+            GalleryLocalizations.of(context)!
                 .demoCodeViewerFailedToCopyToClipboardMessage(exception),
           ),
         ),
@@ -803,7 +801,7 @@ class CodeDisplayPage extends StatelessWidget {
               : const EdgeInsets.symmetric(vertical: 8),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              primary: Colors.white.withOpacity(0.15),
+              backgroundColor: Colors.white.withValues(alpha: 0.15),
               padding: const EdgeInsets.symmetric(horizontal: 8),
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(4)),
@@ -815,8 +813,8 @@ class CodeDisplayPage extends StatelessWidget {
                   .catchError(_showSnackBarOnCopyFailure);
             },
             child: Text(
-              GalleryLocalizations.of(context).demoCodeViewerCopyAll,
-              style: Theme.of(context).textTheme.button.copyWith(
+              GalleryLocalizations.of(context)!.demoCodeViewerCopyAll,
+              style: Theme.of(context).textTheme.labelLarge!.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.w500,
                   ),

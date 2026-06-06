@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/adaptive.dart';
 import 'package:gallery/layout/image_placeholder.dart';
 import 'package:gallery/studies/shrine/model/app_state_model.dart';
@@ -13,10 +13,10 @@ import 'package:scoped_model/scoped_model.dart';
 
 class MobileProductCard extends StatelessWidget {
   const MobileProductCard({
-    Key key,
+    Key? key,
     this.imageAspectRatio = 33 / 49,
-    this.product,
-  })  : assert(imageAspectRatio == null || imageAspectRatio > 0),
+    required this.product,
+  })  : assert(imageAspectRatio > 0),
         super(key: key);
 
   final double imageAspectRatio;
@@ -41,7 +41,7 @@ class MobileProductCard extends StatelessWidget {
 
 class DesktopProductCard extends StatelessWidget {
   const DesktopProductCard(
-      {Key key, @required this.product, @required this.imageWidth})
+      {Key? key, required this.product, required this.imageWidth})
       : super(key: key);
 
   final Product product;
@@ -58,10 +58,10 @@ class DesktopProductCard extends StatelessWidget {
 }
 
 Widget _buildProductCard({
-  BuildContext context,
-  Product product,
-  double imageWidth,
-  double imageAspectRatio,
+  required BuildContext context,
+  required Product product,
+  double? imageWidth,
+  double imageAspectRatio = 33 / 49,
 }) {
   final isDesktop = isDisplayDesktop(context);
   final formatter = NumberFormat.simpleCurrency(
@@ -72,9 +72,9 @@ Widget _buildProductCard({
   final imageWidget = FadeInImagePlaceholder(
     image: AssetImage(product.assetName, package: product.assetPackage),
     placeholder: Container(
-      color: Colors.black.withOpacity(0.1),
+      color: Colors.black.withValues(alpha: 0.1),
       width: imageWidth,
-      height: imageWidth == null ? null : imageWidth / product.assetAspectRatio,
+      height: imageWidth != null ? imageWidth / product.assetAspectRatio : null,
     ),
     fit: BoxFit.cover,
     width: isDesktop ? imageWidth : null,
@@ -86,7 +86,7 @@ Widget _buildProductCard({
     builder: (context, child, model) {
       return Semantics(
         hint:
-            GalleryLocalizations.of(context).shrineScreenReaderProductAddToCart,
+            GalleryLocalizations.of(context)!.shrineScreenReaderProductAddToCart,
         child: GestureDetector(
           onTap: () {
             model.addProductToCart(product.id);
@@ -116,16 +116,16 @@ Widget _buildProductCard({
                   SizedBox(
                     width: imageWidth,
                     child: Text(
-                      product == null ? '' : product.name(context),
-                      style: theme.textTheme.button,
+                      product.name(context),
+                      style: theme.textTheme.labelLarge,
                       softWrap: true,
                       textAlign: TextAlign.center,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    product == null ? '' : formatter.format(product.price),
-                    style: theme.textTheme.caption,
+                    formatter.format(product.price),
+                    style: theme.textTheme.bodySmall,
                   ),
                 ],
               ),

@@ -4,12 +4,12 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 
 // BEGIN cupertinoNavigationBarDemo
 
 class CupertinoNavigationBarDemo extends StatelessWidget {
-  const CupertinoNavigationBarDemo({Key key}) : super(key: key);
+  const CupertinoNavigationBarDemo({Key? key}) : super(key: key);
 
   static const String homeRoute = '/home';
   static const String secondPageRoute = '/home/item';
@@ -23,7 +23,7 @@ class CupertinoNavigationBarDemo extends StatelessWidget {
         switch (settings.name) {
           case CupertinoNavigationBarDemo.homeRoute:
             return _NoAnimationCupertinoPageRoute<void>(
-              title: GalleryLocalizations.of(context)
+              title: GalleryLocalizations.of(context)!
                   .demoCupertinoNavigationBarTitle,
               settings: settings,
               builder: (context) => _FirstPage(),
@@ -60,7 +60,7 @@ class _FirstPage extends StatelessWidget {
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
-                  final title = GalleryLocalizations.of(context)
+                  final title = GalleryLocalizations.of(context)!
                       .starterAppDrawerItem(index + 1);
                   return ListTile(
                     onTap: () {
@@ -95,9 +95,9 @@ class _SecondPage extends StatelessWidget {
 /// A CupertinoPageRoute without any transition animations.
 class _NoAnimationCupertinoPageRoute<T> extends CupertinoPageRoute<T> {
   _NoAnimationCupertinoPageRoute({
-    @required WidgetBuilder builder,
-    RouteSettings settings,
-    String title,
+    required WidgetBuilder builder,
+    required RouteSettings settings,
+    required String title,
   }) : super(
           builder: builder,
           settings: settings,

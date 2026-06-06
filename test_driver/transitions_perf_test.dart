@@ -149,7 +149,7 @@ Future<void> runDemos(
 
       // We may want to return to the previous category later.
       // Reset its scroll (matters for desktop layout).
-      if (demoItem != null) await scrollToTop(demoItem, driver);
+      await scrollToTop(demoItem, driver);
 
       // Scroll to the category list.
       if (demoCategory != 'study') {
@@ -184,7 +184,7 @@ Future<void> runDemos(
 
       sleep(const Duration(milliseconds: 500));
 
-      if (additionalActions != null) await additionalActions();
+      await additionalActions();
 
       if (_unsynchronizedDemos.contains(demo)) {
         await driver.runUnsynchronized<void>(() async {
@@ -233,9 +233,7 @@ void main([List<String> args = const <String>[]]) {
     });
 
     tearDownAll(() async {
-      if (driver != null) {
-        await driver.close();
-      }
+      await driver.close();
 
       stdout.writeln(
           'Timeline summaries for profiled demos have been output to the build/ directory.');

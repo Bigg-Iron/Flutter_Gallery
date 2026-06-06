@@ -13,11 +13,10 @@ const backgroundColor = Color(0xFF272727);
 @immutable
 class EditBoardPoint extends StatelessWidget {
   const EditBoardPoint({
-    Key key,
-    @required this.boardPoint,
-    this.onColorSelection,
-  })  : assert(boardPoint != null),
-        super(key: key);
+    Key? key,
+    required this.boardPoint,
+    required this.onColorSelection,
+  })  : super(key: key);
 
   final BoardPoint boardPoint;
   final ValueChanged<Color> onColorSelection;
@@ -27,7 +26,7 @@ class EditBoardPoint extends StatelessWidget {
     final boardPointColors = <Color>{
       Colors.white,
       GalleryThemeData.darkColorScheme.primary,
-      GalleryThemeData.darkColorScheme.primaryVariant,
+      GalleryThemeData.darkColorScheme.primaryContainer,
       GalleryThemeData.darkColorScheme.secondary,
       backgroundColor,
     };

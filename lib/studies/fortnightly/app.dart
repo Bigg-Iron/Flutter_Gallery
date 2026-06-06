@@ -3,9 +3,8 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
-
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
 import 'package:gallery/data/gallery_options.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/adaptive.dart';
 import 'package:gallery/layout/image_placeholder.dart';
 import 'package:gallery/layout/text_scale.dart';
@@ -15,7 +14,7 @@ import 'package:gallery/studies/fortnightly/shared.dart';
 const _fortnightlyTitle = 'Fortnightly';
 
 class FortnightlyApp extends StatelessWidget {
-  const FortnightlyApp({Key key}) : super(key: key);
+  const FortnightlyApp({Key? key}) : super(key: key);
 
   static const String defaultRoute = routes.defaultRoute;
 
@@ -59,7 +58,7 @@ class _FortnightlyHomeMobile extends StatelessWidget {
         automaticallyImplyLeading: false,
         title: Semantics(
           label: _fortnightlyTitle,
-          child: const FadeInImagePlaceholder(
+          child: FadeInImagePlaceholder(
             image: AssetImage(
               'fortnightly/fortnightly_title.png',
               package: 'flutter_gallery_assets',
@@ -70,8 +69,8 @@ class _FortnightlyHomeMobile extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search),
-            tooltip: GalleryLocalizations.of(context).shrineTooltipSearch,
+            icon: Icon(Icons.search),
+            tooltip: GalleryLocalizations.of(context)!.shrineTooltipSearch,
             onPressed: () {},
           ),
         ],
@@ -80,10 +79,10 @@ class _FortnightlyHomeMobile extends StatelessWidget {
         child: ListView(
           restorationId: 'list_view',
           children: [
-            const HashtagBar(),
+            HashtagBar(),
             for (final item in buildArticlePreviewItems(context))
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: 16),
                 child: item,
               ),
           ],
@@ -136,7 +135,7 @@ class _FortnightlyHomeDesktop extends StatelessWidget {
                       alignment: AlignmentDirectional.centerEnd,
                       child: IconButton(
                         icon: const Icon(Icons.search),
-                        tooltip: GalleryLocalizations.of(context)
+                        tooltip: GalleryLocalizations.of(context)!
                             .shrineTooltipSearch,
                         onPressed: () {},
                       ),
@@ -148,9 +147,9 @@ class _FortnightlyHomeDesktop extends StatelessWidget {
             Flexible(
               child: Row(
                 children: [
-                  const SizedBox(
+                  SizedBox(
                     width: menuWidth,
-                    child: NavigationMenu(),
+                    child: const NavigationMenu(),
                   ),
                   spacer,
                   Flexible(
@@ -166,7 +165,7 @@ class _FortnightlyHomeDesktop extends StatelessWidget {
                     child: ListView(
                       children: [
                         ...buildStockItems(context),
-                        const SizedBox(height: 32),
+                        SizedBox(height: 32),
                         ...buildVideoPreviewItems(context),
                       ],
                     ),

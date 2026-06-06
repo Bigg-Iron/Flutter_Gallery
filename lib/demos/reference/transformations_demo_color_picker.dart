@@ -8,13 +8,11 @@ import 'package:flutter/material.dart';
 @immutable
 class ColorPicker extends StatelessWidget {
   const ColorPicker({
-    Key key,
-    @required this.colors,
-    @required this.selectedColor,
-    this.onColorSelection,
-  })  : assert(colors != null),
-        assert(selectedColor != null),
-        super(key: key);
+    Key? key,
+    required this.colors,
+    required this.selectedColor,
+    required this.onColorSelection,
+  })  : super(key: key);
 
   final Set<Color> colors;
   final Color selectedColor;
@@ -29,9 +27,7 @@ class ColorPicker extends StatelessWidget {
           color: color,
           selected: color == selectedColor,
           onTap: () {
-            if (onColorSelection != null) {
-              onColorSelection(color);
-            }
+            onColorSelection(color);
           },
         );
       }).toList(),
@@ -43,11 +39,10 @@ class ColorPicker extends StatelessWidget {
 @immutable
 class _ColorPickerSwatch extends StatelessWidget {
   const _ColorPickerSwatch({
-    @required this.color,
-    @required this.selected,
-    this.onTap,
-  })  : assert(color != null),
-        assert(selected != null);
+    required this.color,
+    required this.selected,
+    required this.onTap,
+  });
 
   final Color color;
   final bool selected;
@@ -62,9 +57,7 @@ class _ColorPickerSwatch extends StatelessWidget {
       child: RawMaterialButton(
         fillColor: color,
         onPressed: () {
-          if (onTap != null) {
-            onTap();
-          }
+          onTap();
         },
         child: !selected
             ? null

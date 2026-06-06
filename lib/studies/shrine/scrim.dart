@@ -5,7 +5,7 @@
 import 'package:flutter/material.dart';
 
 class Scrim extends StatelessWidget {
-  const Scrim({Key key, this.controller}) : super(key: key);
+  const Scrim({Key? key, required this.controller}) : super(key: key);
 
   final AnimationController controller;
 
@@ -17,7 +17,7 @@ class Scrim extends StatelessWidget {
         animation: controller,
         builder: (context, child) {
           final color =
-              const Color(0xFFFFF0EA).withOpacity(controller.value * 0.87);
+              const Color(0xFFFFF0EA).withValues(alpha: controller.value * 0.87);
 
           final Widget scrimRectangle = Container(
               width: deviceSize.width, height: deviceSize.height, color: color);

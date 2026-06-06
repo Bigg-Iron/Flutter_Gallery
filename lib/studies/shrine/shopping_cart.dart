@@ -4,7 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/letter_spacing.dart';
 import 'package:gallery/studies/shrine/colors.dart';
 import 'package:gallery/studies/shrine/expanding_bottom_sheet.dart';
@@ -18,7 +18,7 @@ const _startColumnWidth = 60.0;
 const _ordinalSortKeyName = 'shopping_cart';
 
 class ShoppingCartPage extends StatefulWidget {
-  const ShoppingCartPage({Key key}) : super(key: key);
+  const ShoppingCartPage({Key? key}) : super(key: key);
 
   @override
   _ShoppingCartPageState createState() => _ShoppingCartPageState();
@@ -30,7 +30,7 @@ class _ShoppingCartPageState extends State<ShoppingCartPage> {
         .map(
           (id) => ShoppingCartRow(
             product: model.getProductById(id),
-            quantity: model.productsInCart[id],
+            quantity: model.productsInCart[id] ?? 0,
             onPressed: () {
               model.removeItemFromCart(id);
             },
@@ -61,20 +61,20 @@ class _ShoppingCartPageState extends State<ShoppingCartPage> {
                             child: IconButton(
                               icon: const Icon(Icons.keyboard_arrow_down),
                               onPressed: () =>
-                                  ExpandingBottomSheet.of(context).close(),
-                              tooltip: GalleryLocalizations.of(context)
+                                  ExpandingBottomSheet.of(context, isNullOk: true)?.close(),
+                              tooltip: GalleryLocalizations.of(context)!
                                   .shrineTooltipCloseCart,
                             ),
                           ),
                           Text(
-                            GalleryLocalizations.of(context)
+                            GalleryLocalizations.of(context)!
                                 .shrineCartPageCaption,
-                            style: localTheme.textTheme.subtitle1
+                            style: localTheme.textTheme.titleMedium!
                                 .copyWith(fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(width: 16),
                           Text(
-                            GalleryLocalizations.of(context)
+                            GalleryLocalizations.of(context)!
                                 .shrineCartItemCount(
                               model.totalCartQuantity,
                             ),
@@ -108,17 +108,16 @@ class _ShoppingCartPageState extends State<ShoppingCartPage> {
                       style: ElevatedButton.styleFrom(
                         shape: const BeveledRectangleBorder(
                           borderRadius: BorderRadius.all(Radius.circular(7)),
-                        ),
-                        primary: shrinePink100,
+                        ), backgroundColor: shrinePink100,
                       ),
                       onPressed: () {
                         model.clearCart();
-                        ExpandingBottomSheet.of(context).close();
+                        ExpandingBottomSheet.of(context, isNullOk: true)?.close();
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         child: Text(
-                          GalleryLocalizations.of(context)
+                          GalleryLocalizations.of(context)!
                               .shrineCartClearButtonCaption,
                           style: TextStyle(
                               letterSpacing:
@@ -138,17 +137,17 @@ class _ShoppingCartPageState extends State<ShoppingCartPage> {
 }
 
 class ShoppingCartSummary extends StatelessWidget {
-  const ShoppingCartSummary({Key key, this.model}) : super(key: key);
+  const ShoppingCartSummary({Key? key, required this.model}) : super(key: key);
 
   final AppStateModel model;
 
   @override
   Widget build(BuildContext context) {
     final smallAmountStyle =
-        Theme.of(context).textTheme.bodyText2.copyWith(color: shrineBrown600);
+        Theme.of(context).textTheme.bodyMedium!.copyWith(color: shrineBrown600);
     final largeAmountStyle = Theme.of(context)
         .textTheme
-        .headline4
+        .headlineMedium!
         .copyWith(letterSpacing: letterSpacingOrNone(mediumLetterSpacing));
     final formatter = NumberFormat.simpleCurrency(
       decimalDigits: 2,
@@ -168,7 +167,7 @@ class ShoppingCartSummary extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        GalleryLocalizations.of(context).shrineCartTotalCaption,
+                        GalleryLocalizations.of(context)!.shrineCartTotalCaption,
                       ),
                       Expanded(
                         child: Text(
@@ -185,7 +184,7 @@ class ShoppingCartSummary extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        GalleryLocalizations.of(context)
+                        GalleryLocalizations.of(context)!
                             .shrineCartSubtotalCaption,
                       ),
                       Expanded(
@@ -203,7 +202,7 @@ class ShoppingCartSummary extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        GalleryLocalizations.of(context)
+                        GalleryLocalizations.of(context)!
                             .shrineCartShippingCaption,
                       ),
                       Expanded(
@@ -221,7 +220,7 @@ class ShoppingCartSummary extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        GalleryLocalizations.of(context).shrineCartTaxCaption,
+                        GalleryLocalizations.of(context)!.shrineCartTaxCaption,
                       ),
                       Expanded(
                         child: Text(
@@ -244,10 +243,10 @@ class ShoppingCartSummary extends StatelessWidget {
 
 class ShoppingCartRow extends StatelessWidget {
   const ShoppingCartRow({
-    Key key,
-    @required this.product,
-    @required this.quantity,
-    this.onPressed,
+    Key? key,
+    required this.product,
+    required this.quantity,
+    required this.onPressed,
   }) : super(key: key);
 
   final Product product;
@@ -270,7 +269,7 @@ class ShoppingCartRow extends StatelessWidget {
         children: [
           Semantics(
             container: true,
-            label: GalleryLocalizations.of(context)
+            label: GalleryLocalizations.of(context)!
                 .shrineScreenReaderRemoveProductButton(product.name(context)),
             button: true,
             enabled: true,
@@ -281,7 +280,7 @@ class ShoppingCartRow extends StatelessWidget {
                   icon: const Icon(Icons.remove_circle_outline),
                   onPressed: onPressed,
                   tooltip:
-                      GalleryLocalizations.of(context).shrineTooltipRemoveItem,
+                      GalleryLocalizations.of(context)!.shrineTooltipRemoveItem,
                 ),
               ),
             ),
@@ -313,12 +312,12 @@ class ShoppingCartRow extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        GalleryLocalizations.of(context)
+                                        GalleryLocalizations.of(context)!
                                             .shrineProductQuantity(quantity),
                                       ),
                                     ),
                                     Text(
-                                      GalleryLocalizations.of(context)
+                                      GalleryLocalizations.of(context)!
                                           .shrineProductPrice(
                                         formatter.format(product.price),
                                       ),
@@ -328,7 +327,7 @@ class ShoppingCartRow extends StatelessWidget {
                               ),
                               Text(
                                 product.name(context),
-                                style: localTheme.textTheme.subtitle1
+                                style: localTheme.textTheme.titleMedium!
                                     .copyWith(fontWeight: FontWeight.w600),
                               ),
                             ],

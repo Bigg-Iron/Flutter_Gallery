@@ -36,7 +36,7 @@ class GalleryRecorder extends WidgetRecorder {
   final bool testScrollingOnly;
 
   GalleryAutomator _galleryAutomator;
-  bool get _finished => _galleryAutomator?.finished ?? false;
+  bool get _finished => _galleryAutomator.finished ?? false;
 
   /// Whether we should continue recording.
   @override

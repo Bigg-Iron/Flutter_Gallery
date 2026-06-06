@@ -276,13 +276,11 @@ class DartSyntaxPrehighlighter extends SyntaxPrehighlighter {
           type = _HighlightType.constant;
         }
 
-        if (type != null) {
-          _spans.add(_HighlightSpan(
-            type,
-            _scanner.lastMatch.start,
-            _scanner.lastMatch.end,
-          ));
-        }
+        _spans.add(_HighlightSpan(
+          type,
+          _scanner.lastMatch.start,
+          _scanner.lastMatch.end,
+        ));
       }
 
       // Check if this loop did anything

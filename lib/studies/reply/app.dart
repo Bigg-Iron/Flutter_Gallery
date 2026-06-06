@@ -1,7 +1,7 @@
 import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
 import 'package:gallery/data/gallery_options.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/letter_spacing.dart';
 import 'package:gallery/studies/reply/adaptive_nav.dart';
 import 'package:gallery/studies/reply/colors.dart';
@@ -15,7 +15,7 @@ import 'package:provider/provider.dart';
 final rootNavKey = GlobalKey<NavigatorState>();
 
 class ReplyApp extends StatefulWidget {
-  const ReplyApp({Key key}) : super(key: key);
+  const ReplyApp({Key? key}) : super(key: key);
 
   static const String homeRoute = routes.homeRoute;
   static const String composeRoute = routes.composeRoute;
@@ -47,7 +47,7 @@ class _ReplyAppState extends State<ReplyApp> with RestorationMixin {
   String get restorationId => 'replyState';
 
   @override
-  void restoreState(RestorationBucket oldBucket, bool initialRestore) {
+  void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
     registerForRestoration(_appState, 'state');
   }
 
@@ -109,7 +109,7 @@ class _RestorableEmailState extends RestorableListenable<EmailStore> {
   }
 
   @override
-  EmailStore fromPrimitives(Object data) {
+  EmailStore fromPrimitives(Object? data) {
     final appState = EmailStore();
     final appData = Map<String, dynamic>.from(data as Map);
     appState.selectedEmailId = appData['selectedEmailId'] as int;
@@ -147,21 +147,20 @@ class _RestorableEmailState extends RestorableListenable<EmailStore> {
 ThemeData _buildReplyLightTheme(BuildContext context) {
   final base = ThemeData.light();
   return base.copyWith(
-    bottomAppBarColor: ReplyColors.blue700,
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: ReplyColors.blue700,
-      modalBackgroundColor: Colors.white.withOpacity(0.7),
+      modalBackgroundColor: Colors.white.withValues(alpha: 0.7),
     ),
     navigationRailTheme: NavigationRailThemeData(
       backgroundColor: ReplyColors.blue700,
       selectedIconTheme: const IconThemeData(color: ReplyColors.orange500),
       selectedLabelTextStyle:
-          GoogleFonts.workSansTextTheme().headline5.copyWith(
+          GoogleFonts.workSansTextTheme().headlineSmall!.copyWith(
                 color: ReplyColors.orange500,
               ),
       unselectedIconTheme: const IconThemeData(color: ReplyColors.blue200),
       unselectedLabelTextStyle:
-          GoogleFonts.workSansTextTheme().headline5.copyWith(
+          GoogleFonts.workSansTextTheme().headlineSmall!.copyWith(
                 color: ReplyColors.blue200,
               ),
     ),
@@ -174,41 +173,37 @@ ThemeData _buildReplyLightTheme(BuildContext context) {
     ),
     colorScheme: const ColorScheme.light(
       primary: ReplyColors.blue700,
-      primaryVariant: ReplyColors.blue800,
+      primaryContainer: ReplyColors.blue800,
       secondary: ReplyColors.orange500,
-      secondaryVariant: ReplyColors.orange400,
       surface: ReplyColors.white50,
       error: ReplyColors.red400,
       onPrimary: ReplyColors.white50,
       onSecondary: ReplyColors.black900,
-      onBackground: ReplyColors.black900,
       onSurface: ReplyColors.black900,
       onError: ReplyColors.black900,
-      background: ReplyColors.blue50,
     ),
     textTheme: _buildReplyLightTextTheme(base.textTheme),
-    scaffoldBackgroundColor: ReplyColors.blue50,
+    scaffoldBackgroundColor: ReplyColors.blue50, bottomAppBarTheme: const BottomAppBarThemeData(color: ReplyColors.blue700),
   );
 }
 
 ThemeData _buildReplyDarkTheme(BuildContext context) {
   final base = ThemeData.dark();
   return base.copyWith(
-    bottomAppBarColor: ReplyColors.darkBottomAppBarBackground,
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: ReplyColors.darkDrawerBackground,
-      modalBackgroundColor: Colors.black.withOpacity(0.7),
+      modalBackgroundColor: Colors.black.withValues(alpha: 0.7),
     ),
     navigationRailTheme: NavigationRailThemeData(
       backgroundColor: ReplyColors.darkBottomAppBarBackground,
       selectedIconTheme: const IconThemeData(color: ReplyColors.orange300),
       selectedLabelTextStyle:
-          GoogleFonts.workSansTextTheme().headline5.copyWith(
+          GoogleFonts.workSansTextTheme().headlineSmall!.copyWith(
                 color: ReplyColors.orange300,
               ),
       unselectedIconTheme: const IconThemeData(color: ReplyColors.greyLabel),
       unselectedLabelTextStyle:
-          GoogleFonts.workSansTextTheme().headline5.copyWith(
+          GoogleFonts.workSansTextTheme().headlineSmall!.copyWith(
                 color: ReplyColors.greyLabel,
               ),
     ),
@@ -221,20 +216,17 @@ ThemeData _buildReplyDarkTheme(BuildContext context) {
     ),
     colorScheme: const ColorScheme.dark(
       primary: ReplyColors.blue200,
-      primaryVariant: ReplyColors.blue300,
+      primaryContainer: ReplyColors.blue300,
       secondary: ReplyColors.orange300,
-      secondaryVariant: ReplyColors.orange300,
       surface: ReplyColors.black800,
       error: ReplyColors.red200,
       onPrimary: ReplyColors.black900,
       onSecondary: ReplyColors.black900,
-      onBackground: ReplyColors.white50,
       onSurface: ReplyColors.white50,
       onError: ReplyColors.black900,
-      background: ReplyColors.black900Alpha087,
     ),
     textTheme: _buildReplyDarkTextTheme(base.textTheme),
-    scaffoldBackgroundColor: ReplyColors.black900,
+    scaffoldBackgroundColor: ReplyColors.black900, bottomAppBarTheme: const BottomAppBarThemeData(color: ReplyColors.darkBottomAppBarBackground),
   );
 }
 
@@ -244,62 +236,62 @@ ChipThemeData _buildChipTheme(
   Brightness brightness,
 ) {
   return ChipThemeData(
-    backgroundColor: primaryColor.withOpacity(0.12),
-    disabledColor: primaryColor.withOpacity(0.87),
-    selectedColor: primaryColor.withOpacity(0.05),
+    backgroundColor: primaryColor.withValues(alpha: 0.12),
+    disabledColor: primaryColor.withValues(alpha: 0.87),
+    selectedColor: primaryColor.withValues(alpha: 0.05),
     secondarySelectedColor: chipBackground,
     padding: const EdgeInsets.all(4),
     shape: const StadiumBorder(),
-    labelStyle: GoogleFonts.workSansTextTheme().bodyText2.copyWith(
+    labelStyle: GoogleFonts.workSansTextTheme().bodyMedium!.copyWith(
           color: brightness == Brightness.dark
               ? ReplyColors.white50
               : ReplyColors.black900,
         ),
-    secondaryLabelStyle: GoogleFonts.workSansTextTheme().bodyText2,
+    secondaryLabelStyle: GoogleFonts.workSansTextTheme().bodyMedium!,
     brightness: brightness,
   );
 }
 
 TextTheme _buildReplyLightTextTheme(TextTheme base) {
   return base.copyWith(
-    headline4: GoogleFonts.workSans(
+    headlineMedium: GoogleFonts.workSans(
       fontWeight: FontWeight.w600,
       fontSize: 34,
       letterSpacing: letterSpacingOrNone(0.4),
       height: 0.9,
       color: ReplyColors.black900,
     ),
-    headline5: GoogleFonts.workSans(
+    headlineSmall: GoogleFonts.workSans(
       fontWeight: FontWeight.bold,
       fontSize: 24,
       letterSpacing: letterSpacingOrNone(0.27),
       color: ReplyColors.black900,
     ),
-    headline6: GoogleFonts.workSans(
+    titleLarge: GoogleFonts.workSans(
       fontWeight: FontWeight.w600,
       fontSize: 20,
       letterSpacing: letterSpacingOrNone(0.18),
       color: ReplyColors.black900,
     ),
-    subtitle2: GoogleFonts.workSans(
+    titleSmall: GoogleFonts.workSans(
       fontWeight: FontWeight.w600,
       fontSize: 14,
       letterSpacing: letterSpacingOrNone(-0.04),
       color: ReplyColors.black900,
     ),
-    bodyText1: GoogleFonts.workSans(
+    bodyLarge: GoogleFonts.workSans(
       fontWeight: FontWeight.normal,
       fontSize: 18,
       letterSpacing: letterSpacingOrNone(0.2),
       color: ReplyColors.black900,
     ),
-    bodyText2: GoogleFonts.workSans(
+    bodyMedium: GoogleFonts.workSans(
       fontWeight: FontWeight.normal,
       fontSize: 14,
       letterSpacing: letterSpacingOrNone(-0.05),
       color: ReplyColors.black900,
     ),
-    caption: GoogleFonts.workSans(
+    bodySmall: GoogleFonts.workSans(
       fontWeight: FontWeight.normal,
       fontSize: 12,
       letterSpacing: letterSpacingOrNone(0.2),
@@ -310,44 +302,44 @@ TextTheme _buildReplyLightTextTheme(TextTheme base) {
 
 TextTheme _buildReplyDarkTextTheme(TextTheme base) {
   return base.copyWith(
-    headline4: GoogleFonts.workSans(
+    headlineMedium: GoogleFonts.workSans(
       fontWeight: FontWeight.w600,
       fontSize: 34,
       letterSpacing: letterSpacingOrNone(0.4),
       height: 0.9,
       color: ReplyColors.white50,
     ),
-    headline5: GoogleFonts.workSans(
+    headlineSmall: GoogleFonts.workSans(
       fontWeight: FontWeight.bold,
       fontSize: 24,
       letterSpacing: letterSpacingOrNone(0.27),
       color: ReplyColors.white50,
     ),
-    headline6: GoogleFonts.workSans(
+    titleLarge: GoogleFonts.workSans(
       fontWeight: FontWeight.w600,
       fontSize: 20,
       letterSpacing: letterSpacingOrNone(0.18),
       color: ReplyColors.white50,
     ),
-    subtitle2: GoogleFonts.workSans(
+    titleSmall: GoogleFonts.workSans(
       fontWeight: FontWeight.w600,
       fontSize: 14,
       letterSpacing: letterSpacingOrNone(-0.04),
       color: ReplyColors.white50,
     ),
-    bodyText1: GoogleFonts.workSans(
+    bodyLarge: GoogleFonts.workSans(
       fontWeight: FontWeight.normal,
       fontSize: 18,
       letterSpacing: letterSpacingOrNone(0.2),
       color: ReplyColors.white50,
     ),
-    bodyText2: GoogleFonts.workSans(
+    bodyMedium: GoogleFonts.workSans(
       fontWeight: FontWeight.normal,
       fontSize: 14,
       letterSpacing: letterSpacingOrNone(-0.05),
       color: ReplyColors.white50,
     ),
-    caption: GoogleFonts.workSans(
+    bodySmall: GoogleFonts.workSans(
       fontWeight: FontWeight.normal,
       fontSize: 12,
       letterSpacing: letterSpacingOrNone(0.2),

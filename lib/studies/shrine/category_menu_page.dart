@@ -3,8 +3,8 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
 import 'package:gallery/data/gallery_options.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/adaptive.dart';
 import 'package:gallery/layout/text_scale.dart';
 import 'package:gallery/studies/shrine/app.dart';
@@ -16,18 +16,18 @@ import 'package:gallery/studies/shrine/triangle_category_indicator.dart';
 import 'package:scoped_model/scoped_model.dart';
 
 double desktopCategoryMenuPageWidth({
-  BuildContext context,
+  required BuildContext context,
 }) {
   return 232 * reducedTextScale(context);
 }
 
 class CategoryMenuPage extends StatelessWidget {
   const CategoryMenuPage({
-    Key key,
+    Key? key,
     this.onCategoryTap,
   }) : super(key: key);
 
-  final VoidCallback onCategoryTap;
+  final VoidCallback? onCategoryTap;
 
   Widget _buttonText(String caption, TextStyle style) {
     return Padding(
@@ -40,7 +40,7 @@ class CategoryMenuPage extends StatelessWidget {
     );
   }
 
-  Widget _divider({BuildContext context}) {
+  Widget _divider({required BuildContext context}) {
     return Container(
       width: 56 * GalleryOptions.of(context).textScaleFactor(context),
       height: 1,
@@ -55,11 +55,11 @@ class CategoryMenuPage extends StatelessWidget {
 
     final selectedCategoryTextStyle = Theme.of(context)
         .textTheme
-        .bodyText1
+        .bodyLarge!
         .copyWith(fontSize: isDesktop ? 17 : 19);
 
     final unselectedCategoryTextStyle = selectedCategoryTextStyle.copyWith(
-        color: shrineBrown900.withOpacity(0.6));
+        color: shrineBrown900.withValues(alpha: 0.6));
 
     final indicatorHeight = (isDesktop ? 28 : 30) *
         GalleryOptions.of(context).textScaleFactor(context);
@@ -73,9 +73,7 @@ class CategoryMenuPage extends StatelessWidget {
         child: GestureDetector(
           onTap: () {
             model.setCategory(category);
-            if (onCategoryTap != null) {
-              onCategoryTap();
-            }
+            onCategoryTap?.call();
           },
           child: model.selectedCategory == category
               ? CustomPaint(
@@ -95,9 +93,9 @@ class CategoryMenuPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDesktop = isDisplayDesktop(context);
 
-    final logoutTextStyle = Theme.of(context).textTheme.bodyText1.copyWith(
+    final logoutTextStyle = Theme.of(context).textTheme.bodyLarge!.copyWith(
           fontSize: isDesktop ? 17 : 19,
-          color: shrineBrown900.withOpacity(0.6),
+          color: shrineBrown900.withValues(alpha: 0.6),
         );
 
     if (isDesktop) {
@@ -121,7 +119,7 @@ class CategoryMenuPage extends StatelessWidget {
                     container: true,
                     child: Text(
                       'SHRINE',
-                      style: Theme.of(context).textTheme.headline5,
+                      style: Theme.of(context).textTheme.headlineSmall!,
                     ),
                   ),
                   const Spacer(),
@@ -137,7 +135,7 @@ class CategoryMenuPage extends StatelessWidget {
                             .restorablePushNamed(ShrineApp.loginRoute);
                       },
                       child: _buttonText(
-                        GalleryLocalizations.of(context)
+                        GalleryLocalizations.of(context)!
                             .shrineLogoutButtonCaption,
                         logoutTextStyle,
                       ),
@@ -147,7 +145,7 @@ class CategoryMenuPage extends StatelessWidget {
                   IconButton(
                     icon: const Icon(Icons.search),
                     tooltip:
-                        GalleryLocalizations.of(context).shrineTooltipSearch,
+                        GalleryLocalizations.of(context)!.shrineTooltipSearch,
                     onPressed: () {},
                   ),
                   const SizedBox(height: 72),
@@ -180,14 +178,12 @@ class CategoryMenuPage extends StatelessWidget {
                       enabled: true,
                       child: GestureDetector(
                         onTap: () {
-                          if (onCategoryTap != null) {
-                            onCategoryTap();
-                          }
+                          onCategoryTap?.call();
                           Navigator.of(context)
                               .restorablePushNamed(ShrineApp.loginRoute);
                         },
                         child: _buttonText(
-                          GalleryLocalizations.of(context)
+                          GalleryLocalizations.of(context)!
                               .shrineLogoutButtonCaption,
                           logoutTextStyle,
                         ),

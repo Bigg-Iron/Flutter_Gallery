@@ -4,7 +4,7 @@
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 
 import 'transformations_demo_board.dart';
 import 'transformations_demo_edit_board_point.dart';
@@ -12,7 +12,7 @@ import 'transformations_demo_edit_board_point.dart';
 // BEGIN transformationsDemo#1
 
 class TransformationsDemo extends StatefulWidget {
-  const TransformationsDemo({Key key}) : super(key: key);
+  const TransformationsDemo({Key? key}) : super(key: key);
 
   @override
   _TransformationsDemoState createState() => _TransformationsDemoState();
@@ -32,19 +32,21 @@ class _TransformationsDemoState extends State<TransformationsDemo>
     boardRadius: _kBoardRadius,
     hexagonRadius: _kHexagonRadius,
     hexagonMargin: _kHexagonMargin,
+    selected: const BoardPoint(0, 0),
+    boardPoints: const [],
   );
 
   final TransformationController _transformationController =
       TransformationController();
-  Animation<Matrix4> _animationReset;
-  AnimationController _controllerReset;
-  Matrix4 _homeMatrix;
+  Animation<Matrix4>? _animationReset;
+  late AnimationController _controllerReset;
+  late Matrix4 _homeMatrix;
 
   // Handle reset to home transform animation.
   void _onAnimateReset() {
-    _transformationController.value = _animationReset.value;
+    _transformationController.value = _animationReset!.value;
     if (!_controllerReset.isAnimating) {
-      _animationReset?.removeListener(_onAnimateReset);
+      _animationReset!.removeListener(_onAnimateReset);
       _animationReset = null;
       _controllerReset.reset();
     }
@@ -58,14 +60,14 @@ class _TransformationsDemoState extends State<TransformationsDemo>
       end: _homeMatrix,
     ).animate(_controllerReset);
     _controllerReset.duration = const Duration(milliseconds: 400);
-    _animationReset.addListener(_onAnimateReset);
+    _animationReset!.addListener(_onAnimateReset);
     _controllerReset.forward();
   }
 
   // Stop a running reset to home transform animation.
   void _animateResetStop() {
     _controllerReset.stop();
-    _animationReset?.removeListener(_onAnimateReset);
+    _animationReset!.removeListener(_onAnimateReset);
     _animationReset = null;
     _controllerReset.reset();
   }
@@ -79,14 +81,16 @@ class _TransformationsDemoState extends State<TransformationsDemo>
   }
 
   void _onTapUp(TapUpDetails details) {
-    final renderBox = _targetKey.currentContext.findRenderObject() as RenderBox;
+    final renderBox = _targetKey.currentContext!.findRenderObject() as RenderBox;
     final offset =
         details.globalPosition - renderBox.localToGlobal(Offset.zero);
     final scenePoint = _transformationController.toScene(offset);
     final boardPoint = _board.pointToBoardPoint(scenePoint);
-    setState(() {
-      _board = _board.copyWithSelected(boardPoint);
-    });
+    if (boardPoint != null) {
+      setState(() {
+        _board = _board.copyWithSelected(boardPoint);
+      });
+    }
   }
 
   @override
@@ -106,7 +110,7 @@ class _TransformationsDemoState extends State<TransformationsDemo>
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title:
-            Text(GalleryLocalizations.of(context).demo2dTransformationsTitle),
+            Text(GalleryLocalizations.of(context)!.demo2dTransformationsTitle),
       ),
       body: Container(
         color: backgroundColor,
@@ -118,16 +122,6 @@ class _TransformationsDemoState extends State<TransformationsDemo>
               constraints.maxWidth,
               constraints.maxHeight,
             );
-
-            // Start the first render, start the scene centered in the viewport.
-            if (_homeMatrix == null) {
-              _homeMatrix = Matrix4.identity()
-                ..translate(
-                  viewportSize.width / 2 - _board.size.width / 2,
-                  viewportSize.height / 2 - _board.size.height / 2,
-                );
-              _transformationController.value = _homeMatrix;
-            }
 
             return ClipRect(
               child: GestureDetector(
@@ -177,9 +171,6 @@ class _TransformationsDemoState extends State<TransformationsDemo>
   IconButton get editButton {
     return IconButton(
       onPressed: () {
-        if (_board.selected == null) {
-          return;
-        }
         showModalBottomSheet<Widget>(
             context: context,
             builder: (context) {
@@ -217,7 +208,7 @@ class _TransformationsDemoState extends State<TransformationsDemo>
 // when its `paint` method is called.
 class _BoardPainter extends CustomPainter {
   const _BoardPainter({
-    this.board,
+    required this.board,
   });
 
   final Board board;
@@ -225,8 +216,8 @@ class _BoardPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     void drawBoardPoint(BoardPoint boardPoint) {
-      final color = boardPoint.color.withOpacity(
-        board.selected == boardPoint ? 0.7 : 1,
+      final color = boardPoint.color.withValues(
+        alpha: board.selected == boardPoint ? 0.7 : 1,
       );
       final vertices = board.getVerticesForBoardPoint(boardPoint, color);
       canvas.drawVertices(vertices, BlendMode.color, Paint());

@@ -7,10 +7,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
 import 'package:gallery/constants.dart';
 import 'package:gallery/data/demos.dart';
 import 'package:gallery/data/gallery_options.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/adaptive.dart';
 import 'package:gallery/layout/image_placeholder.dart';
 import 'package:gallery/pages/category_list_item.dart';
@@ -35,13 +35,13 @@ const _desktopCardsPerPage = 4;
 class ToggleSplashNotification extends Notification {}
 
 class HomePage extends StatelessWidget {
-  const HomePage({Key key}) : super(key: key);
+  const HomePage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     var carouselHeight = _carouselHeight(.7, context);
     final isDesktop = isDisplayDesktop(context);
-    final localizations = GalleryLocalizations.of(context);
+    final localizations = GalleryLocalizations.of(context)!;
     final studyDemos = studies(localizations);
     final carouselCards = <Widget>[
       _CarouselCard(
@@ -221,11 +221,11 @@ class HomePage extends StatelessWidget {
                     placeholder: const SizedBox.shrink(),
                     excludeFromSemantics: true,
                   ),
-                  Expanded(
+                  const Expanded(
                     child: Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
                       alignment: WrapAlignment.end,
-                      children: const [
+                      children: [
                         SettingsAbout(),
                         SettingsFeedback(),
                         SettingsAttribution(),
@@ -266,8 +266,8 @@ class _GalleryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Header(
-      color: Theme.of(context).colorScheme.primaryVariant,
-      text: GalleryLocalizations.of(context).homeHeaderGallery,
+      color: Theme.of(context).colorScheme.primaryContainer,
+      text: GalleryLocalizations.of(context)!.homeHeaderGallery,
     );
   }
 }
@@ -277,13 +277,13 @@ class _CategoriesHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Header(
       color: Theme.of(context).colorScheme.primary,
-      text: GalleryLocalizations.of(context).homeHeaderCategories,
+      text: GalleryLocalizations.of(context)!.homeHeaderCategories,
     );
   }
 }
 
 class Header extends StatelessWidget {
-  const Header({Key key, this.color, this.text}) : super(key: key);
+  const Header({Key? key, required this.color, required this.text}) : super(key: key);
 
   final Color color;
   final String text;
@@ -297,7 +297,7 @@ class Header extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.headline4.apply(
+        style: Theme.of(context).textTheme.headlineMedium!.apply(
               color: color,
               fontSizeDelta:
                   isDisplayDesktop(context) ? desktopDisplay1FontDelta : 0,
@@ -309,10 +309,10 @@ class Header extends StatelessWidget {
 
 class _AnimatedHomePage extends StatefulWidget {
   const _AnimatedHomePage({
-    Key key,
-    @required this.restorationId,
-    @required this.carouselCards,
-    @required this.isSplashPageAnimationFinished,
+    Key? key,
+    required this.restorationId,
+    required this.carouselCards,
+    required this.isSplashPageAnimationFinished,
   }) : super(key: key);
 
   final String restorationId;
@@ -325,8 +325,8 @@ class _AnimatedHomePage extends StatefulWidget {
 
 class _AnimatedHomePageState extends State<_AnimatedHomePage>
     with RestorationMixin, SingleTickerProviderStateMixin {
-  AnimationController _animationController;
-  Timer _launchTimer;
+  late AnimationController _animationController;
+  Timer? _launchTimer;
   final RestorableBool _isMaterialListExpanded = RestorableBool(false);
   final RestorableBool _isCupertinoListExpanded = RestorableBool(false);
   final RestorableBool _isOtherListExpanded = RestorableBool(false);
@@ -335,7 +335,7 @@ class _AnimatedHomePageState extends State<_AnimatedHomePage>
   String get restorationId => widget.restorationId;
 
   @override
-  void restoreState(RestorationBucket oldBucket, bool initialRestore) {
+  void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
     registerForRestoration(_isMaterialListExpanded, 'material_list');
     registerForRestoration(_isCupertinoListExpanded, 'cupertino_list');
     registerForRestoration(_isOtherListExpanded, 'other_list');
@@ -380,8 +380,8 @@ class _AnimatedHomePageState extends State<_AnimatedHomePage>
 
   @override
   Widget build(BuildContext context) {
-    final localizations = GalleryLocalizations.of(context);
-    final isTestMode = GalleryOptions.of(context).isTestMode;
+    final localizations = GalleryLocalizations.of(context)!;
+    final isTestMode = GalleryOptions.of(context).isTestMode ?? false;
     return Stack(
       children: [
         ListView(
@@ -481,9 +481,9 @@ class _AnimatedHomePageState extends State<_AnimatedHomePage>
 
 class _DesktopCategoryItem extends StatelessWidget {
   const _DesktopCategoryItem({
-    this.category,
-    this.asset,
-    this.demos,
+    required this.category,
+    required this.asset,
+    required this.demos,
   });
 
   final GalleryDemoCategory category;
@@ -510,7 +510,7 @@ class _DesktopCategoryItem extends StatelessWidget {
               Divider(
                 height: 2,
                 thickness: 2,
-                color: colorScheme.background,
+                color: colorScheme.surface,
               ),
               Flexible(
                 child: ListView.builder(
@@ -531,8 +531,8 @@ class _DesktopCategoryItem extends StatelessWidget {
 
 class _DesktopCategoryHeader extends StatelessWidget {
   const _DesktopCategoryHeader({
-    this.category,
-    this.asset,
+    required this.category,
+    required this.asset,
   });
   final GalleryDemoCategory category;
   final ImageProvider asset;
@@ -543,7 +543,7 @@ class _DesktopCategoryHeader extends StatelessWidget {
     return Material(
       // Makes integration tests possible.
       key: ValueKey('${category.name}CategoryHeader'),
-      color: colorScheme.onBackground,
+      color: colorScheme.onSurface,
       child: Row(
         children: [
           Padding(
@@ -565,8 +565,8 @@ class _DesktopCategoryHeader extends StatelessWidget {
               child: Semantics(
                 header: true,
                 child: Text(
-                  category.displayTitle(GalleryLocalizations.of(context)),
-                  style: Theme.of(context).textTheme.headline5.apply(
+                  category.displayTitle(GalleryLocalizations.of(context)!) ?? '',
+                  style: Theme.of(context).textTheme.headlineSmall!.apply(
                         color: colorScheme.onSurface,
                       ),
                   maxLines: 4,
@@ -586,10 +586,10 @@ class _DesktopCategoryHeader extends StatelessWidget {
 /// which is defined in [_AnimatedHomePageState].
 class _AnimatedCategoryItem extends StatelessWidget {
   _AnimatedCategoryItem({
-    Key key,
-    double startDelayFraction,
-    @required this.controller,
-    @required this.child,
+    Key? key,
+    required double startDelayFraction,
+    required this.controller,
+    required this.child,
   })  : topPaddingAnimation = Tween(
           begin: 60.0,
           end: 0.0,
@@ -627,9 +627,9 @@ class _AnimatedCategoryItem extends StatelessWidget {
 /// Animates the carousel to come in from the right.
 class _AnimatedCarousel extends StatelessWidget {
   _AnimatedCarousel({
-    Key key,
-    @required this.child,
-    @required this.controller,
+    Key? key,
+    required this.child,
+    required this.controller,
   })  : startPositionAnimation = Tween(
           begin: 1.0,
           end: 0.0,
@@ -660,7 +660,7 @@ class _AnimatedCarousel extends StatelessWidget {
             builder: (context, child) {
               return PositionedDirectional(
                 start: constraints.maxWidth * startPositionAnimation.value,
-                child: child,
+                child: child!,
               );
             },
             child: SizedBox(
@@ -678,9 +678,9 @@ class _AnimatedCarousel extends StatelessWidget {
 /// Animates a carousel card to come in from the right.
 class _AnimatedCarouselCard extends StatelessWidget {
   _AnimatedCarouselCard({
-    Key key,
-    @required this.child,
-    @required this.controller,
+    Key? key,
+    required this.child,
+    required this.controller,
   })  : startPaddingAnimation = Tween(
           begin: _horizontalPadding,
           end: 0.0,
@@ -719,10 +719,10 @@ class _AnimatedCarouselCard extends StatelessWidget {
 
 class _Carousel extends StatefulWidget {
   const _Carousel({
-    Key key,
-    this.animationController,
-    this.restorationId,
-    this.children,
+    Key? key,
+    required this.animationController,
+    required this.restorationId,
+    required this.children,
   }) : super(key: key);
 
   final AnimationController animationController;
@@ -735,7 +735,7 @@ class _Carousel extends StatefulWidget {
 
 class _CarouselState extends State<_Carousel>
     with RestorationMixin, SingleTickerProviderStateMixin {
-  PageController _controller;
+  late PageController _controller;
 
   final RestorableInt _currentPage = RestorableInt(0);
 
@@ -743,23 +743,13 @@ class _CarouselState extends State<_Carousel>
   String get restorationId => widget.restorationId;
 
   @override
-  void restoreState(RestorationBucket oldBucket, bool initialRestore) {
+  void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
     registerForRestoration(_currentPage, 'carousel_page');
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_controller == null) {
-      // The viewPortFraction is calculated as the width of the device minus the
-      // padding.
-      final width = MediaQuery.of(context).size.width;
-      const padding = (_horizontalPadding * 2) - (_carouselItemMargin * 2);
-      _controller = PageController(
-        initialPage: _currentPage.value,
-        viewportFraction: (width - padding) / width,
-      );
-    }
   }
 
   @override
@@ -775,7 +765,7 @@ class _CarouselState extends State<_Carousel>
       builder: (context, child) {
         double value;
         if (_controller.position.haveDimensions) {
-          value = _controller.page - index;
+          value = (_controller.page ?? 0) - index;
         } else {
           // If haveDimensions is false, use _currentPage to calculate value.
           value = (_currentPage.value - index).toDouble();
@@ -834,7 +824,7 @@ class _CarouselState extends State<_Carousel>
 /// snapping behavior. A [PageView] was considered but does not allow for
 /// multiple pages visible without centering the first page.
 class _DesktopCarousel extends StatefulWidget {
-  const _DesktopCarousel({Key key, this.children}) : super(key: key);
+  const _DesktopCarousel({Key? key, required this.children}) : super(key: key);
 
   final List<Widget> children;
 
@@ -844,7 +834,7 @@ class _DesktopCarousel extends StatefulWidget {
 
 class _DesktopCarouselState extends State<_DesktopCarousel> {
   static const cardPadding = 15.0;
-  ScrollController _controller;
+  late ScrollController _controller;
 
   @override
   void initState() {
@@ -928,10 +918,10 @@ class _DesktopCarouselState extends State<_DesktopCarousel> {
 
 /// Scrolling physics that snaps to the new item in the [_DesktopCarousel].
 class _SnappingScrollPhysics extends ScrollPhysics {
-  const _SnappingScrollPhysics({ScrollPhysics parent}) : super(parent: parent);
+  const _SnappingScrollPhysics({ScrollPhysics? parent}) : super(parent: parent);
 
   @override
-  _SnappingScrollPhysics applyTo(ScrollPhysics ancestor) {
+  _SnappingScrollPhysics applyTo(ScrollPhysics? ancestor) {
     return _SnappingScrollPhysics(parent: buildParent(ancestor));
   }
 
@@ -954,7 +944,7 @@ class _SnappingScrollPhysics extends ScrollPhysics {
   }
 
   @override
-  Simulation createBallisticSimulation(
+  Simulation? createBallisticSimulation(
     ScrollMetrics position,
     double velocity,
   ) {
@@ -982,9 +972,9 @@ class _SnappingScrollPhysics extends ScrollPhysics {
 
 class _DesktopPageButton extends StatelessWidget {
   const _DesktopPageButton({
-    Key key,
+    Key? key,
     this.isEnd = false,
-    this.onTap,
+    required this.onTap,
   }) : super(key: key);
 
   final bool isEnd;
@@ -1011,7 +1001,7 @@ class _DesktopPageButton extends StatelessWidget {
                 ? MaterialLocalizations.of(context).nextPageTooltip
                 : MaterialLocalizations.of(context).previousPageTooltip,
             child: Material(
-              color: Colors.black.withOpacity(0.5),
+              color: Colors.black.withValues(alpha: 0.5),
               shape: const CircleBorder(),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
@@ -1031,22 +1021,22 @@ class _DesktopPageButton extends StatelessWidget {
 
 class _CarouselCard extends StatelessWidget {
   const _CarouselCard({
-    Key key,
+    Key? key,
     this.demo,
-    this.asset,
-    this.assetDark,
-    this.assetColor,
-    this.assetDarkColor,
+    required this.asset,
+    required this.assetDark,
+    required this.assetColor,
+    required this.assetDarkColor,
     this.textColor,
-    this.studyRoute,
+    required this.studyRoute,
   }) : super(key: key);
 
-  final GalleryDemo demo;
+  final GalleryDemo? demo;
   final ImageProvider asset;
   final ImageProvider assetDark;
   final Color assetColor;
   final Color assetDarkColor;
-  final Color textColor;
+  final Color? textColor;
   final String studyRoute;
 
   @override
@@ -1055,11 +1045,11 @@ class _CarouselCard extends StatelessWidget {
     final isDark = Theme.of(context).colorScheme.brightness == Brightness.dark;
     final asset = isDark ? assetDark : this.asset;
     final assetColor = isDark ? assetDarkColor : this.assetColor;
-    final textColor = isDark ? Colors.white.withOpacity(0.87) : this.textColor;
+    final textColor = isDark ? Colors.white.withValues(alpha: 0.87) : this.textColor;
 
     return Container(
       // Makes integration tests possible.
-      key: ValueKey(demo.describe),
+      key: ValueKey(demo?.describe),
       margin:
           EdgeInsets.all(isDisplayDesktop(context) ? 0 : _carouselItemMargin),
       child: Material(
@@ -1073,17 +1063,16 @@ class _CarouselCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              if (asset != null)
-                FadeInImagePlaceholder(
-                  image: asset,
-                  placeholder: Container(
-                    color: assetColor,
-                  ),
-                  child: Ink.image(
-                    image: asset,
-                    fit: BoxFit.cover,
-                  ),
+              FadeInImagePlaceholder(
+                image: asset,
+                placeholder: Container(
+                  color: assetColor,
                 ),
+                child: Ink.image(
+                  image: asset,
+                  fit: BoxFit.cover,
+                ),
+              ),
               Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 16),
                 child: Column(
@@ -1091,14 +1080,14 @@ class _CarouselCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
-                      demo.title,
-                      style: textTheme.caption.apply(color: textColor),
+                      demo?.title ?? '',
+                      style: textTheme.bodySmall!.apply(color: textColor),
                       maxLines: 3,
                       overflow: TextOverflow.visible,
                     ),
                     Text(
-                      demo.subtitle,
-                      style: textTheme.overline.apply(color: textColor),
+                      demo?.subtitle ?? '',
+                      style: textTheme.labelSmall!.apply(color: textColor),
                       maxLines: 5,
                       overflow: TextOverflow.visible,
                     ),
@@ -1123,8 +1112,8 @@ double _carouselHeight(double scaleFactor, BuildContext context) => math.max(
 /// exit them at any time.
 class StudyWrapper extends StatefulWidget {
   const StudyWrapper({
-    Key key,
-    this.study,
+    Key? key,
+    required this.study,
     this.alignment = AlignmentDirectional.bottomStart,
     this.hasBottomNavBar = false,
   }) : super(key: key);
@@ -1163,7 +1152,7 @@ class _StudyWrapperState extends State<StudyWrapper> {
                         : 16.0),
                 child: Semantics(
                   sortKey: const OrdinalSortKey(0),
-                  label: GalleryLocalizations.of(context).backToGallery,
+                  label: GalleryLocalizations.of(context)!.backToGallery,
                   button: true,
                   enabled: true,
                   excludeSemantics: true,
@@ -1181,7 +1170,7 @@ class _StudyWrapperState extends State<StudyWrapper> {
                     label: Text(
                       MaterialLocalizations.of(context).backButtonTooltip,
                       style:
-                          textTheme.button.apply(color: colorScheme.onPrimary),
+                          textTheme.labelLarge!.apply(color: colorScheme.onPrimary),
                     ),
                   ),
                 ),

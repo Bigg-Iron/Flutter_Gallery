@@ -3,16 +3,13 @@
 // found in the LICENSE file.
 
 import 'dart:collection';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show describeEnum;
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations_en.dart'
-    show GalleryLocalizationsEn;
 import 'package:gallery/codeviewer/code_displayer.dart';
 import 'package:gallery/codeviewer/code_segments.dart';
 import 'package:gallery/data/icons.dart';
-
 import 'package:gallery/deferred_widget.dart';
 import 'package:gallery/demos/cupertino/cupertino_demos.dart'
     deferred as cupertino_demos;
@@ -33,6 +30,9 @@ import 'package:gallery/demos/reference/transformations_demo.dart'
     deferred as transformations_demo;
 import 'package:gallery/demos/reference/typography_demo.dart'
     deferred as typography;
+import 'package:gallery/l10n/gallery_localizations.dart';
+import 'package:gallery/l10n/gallery_localizations_en.dart'
+    show GalleryLocalizationsEn;
 
 const _docsBaseUrl = 'https://api.flutter.dev/flutter';
 const _docsAnimationsUrl =
@@ -48,7 +48,7 @@ enum GalleryDemoCategory {
 extension GalleryDemoExtension on GalleryDemoCategory {
   String get name => describeEnum(this);
 
-  String displayTitle(GalleryLocalizations localizations) {
+  String? displayTitle(GalleryLocalizations localizations) {
     switch (this) {
       case GalleryDemoCategory.material:
         return 'MATERIAL';
@@ -57,36 +57,33 @@ extension GalleryDemoExtension on GalleryDemoCategory {
       case GalleryDemoCategory.other:
         return localizations.homeCategoryReference;
       case GalleryDemoCategory.study:
+        return null;
     }
-    return null;
   }
 }
 
 class GalleryDemo {
   const GalleryDemo({
-    @required this.title,
-    @required this.category,
-    @required this.subtitle,
+    required this.title,
+    required this.category,
+    required this.subtitle,
     // This parameter is required for studies.
     this.studyId,
     // Parameters below are required for non-study demos.
     this.slug,
     this.icon,
     this.configurations,
-  })  : assert(title != null),
-        assert(category != null),
-        assert(subtitle != null),
-        assert(category == GalleryDemoCategory.study ||
-            (slug != null && icon != null && configurations != null)),
+  })  : assert(category == GalleryDemoCategory.study ||
+            (icon != null)),
         assert(slug != null || studyId != null);
 
   final String title;
   final GalleryDemoCategory category;
   final String subtitle;
-  final String studyId;
-  final String slug;
-  final IconData icon;
-  final List<GalleryDemoConfiguration> configurations;
+  final String? studyId;
+  final String? slug;
+  final IconData? icon;
+  final List<GalleryDemoConfiguration>? configurations;
 
   String get describe => '${slug ?? studyId}@${category.name}';
 }
@@ -100,11 +97,11 @@ class GalleryDemoConfiguration {
     this.code,
   });
 
-  final String title;
-  final String description;
-  final String documentationUrl;
-  final WidgetBuilder buildRoute;
-  final CodeDisplayer code;
+  final String? title;
+  final String? description;
+  final String? documentationUrl;
+  final WidgetBuilder? buildRoute;
+  final CodeDisplayer? code;
 }
 
 List<GalleryDemo> allGalleryDemos(GalleryLocalizations localizations) =>
@@ -1361,7 +1358,7 @@ List<GalleryDemo> otherDemos(GalleryLocalizations localizations) {
 }
 
 Map<String, GalleryDemo> slugToDemo(BuildContext context) {
-  final localizations = GalleryLocalizations.of(context);
+  final localizations = GalleryLocalizations.of(context)!;
   return LinkedHashMap<String, GalleryDemo>.fromIterable(
     allGalleryDemos(localizations),
     key: (dynamic demo) => demo.slug as String,

@@ -3,32 +3,30 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/gallery_localizations.dart';
-
 import 'package:gallery/data/gallery_options.dart';
+import 'package:gallery/l10n/gallery_localizations.dart';
 import 'package:gallery/layout/image_placeholder.dart';
 import 'package:gallery/layout/text_scale.dart';
-
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class ArticleData {
   ArticleData(
-      {this.imageUrl,
-      this.imageAspectRatio,
-      this.category,
-      this.title,
+      {required this.imageUrl,
+      required this.imageAspectRatio,
+      required this.category,
+      required this.title,
       this.snippet});
 
   final String imageUrl;
   final double imageAspectRatio;
   final String category;
   final String title;
-  final String snippet;
+  final String? snippet;
 }
 
 class HorizontalArticlePreview extends StatelessWidget {
-  const HorizontalArticlePreview({Key key, this.data, this.minutes})
+  const HorizontalArticlePreview({Key? key, required this.data, this.minutes = 0})
       : super(key: key);
 
   final ArticleData data;
@@ -47,27 +45,27 @@ class HorizontalArticlePreview extends StatelessWidget {
             children: [
               Text(
                 data.category,
-                style: textTheme.subtitle1,
+                style: textTheme.titleMedium!,
               ),
               const SizedBox(height: 12),
               Text(
                 data.title,
-                style: textTheme.headline5.copyWith(fontSize: 16),
+                style: textTheme.headlineSmall!.copyWith(fontSize: 16),
               ),
             ],
           ),
         ),
-        if (minutes != null) ...[
-          Text(
-            GalleryLocalizations.of(context).craneMinutes(minutes),
-            style: textTheme.bodyText1,
-          ),
-          const SizedBox(width: 8),
-        ],
+        ...[
+        Text(
+          GalleryLocalizations.of(context)!.craneMinutes(minutes),
+          style: textTheme.bodyLarge!,
+        ),
+        const SizedBox(width: 8),
+      ],
         FadeInImagePlaceholder(
           image: AssetImage(data.imageUrl, package: 'flutter_gallery_assets'),
           placeholder: Container(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             width: 64 / (1 / data.imageAspectRatio),
             height: 64,
           ),
@@ -81,16 +79,16 @@ class HorizontalArticlePreview extends StatelessWidget {
 
 class VerticalArticlePreview extends StatelessWidget {
   const VerticalArticlePreview({
-    Key key,
-    this.data,
+    Key? key,
+    required this.data,
     this.width,
     this.headlineTextStyle,
     this.showSnippet = false,
   }) : super(key: key);
 
   final ArticleData data;
-  final double width;
-  final TextStyle headlineTextStyle;
+  final double? width;
+  final TextStyle? headlineTextStyle;
   final bool showSnippet;
 
   @override
@@ -98,7 +96,7 @@ class VerticalArticlePreview extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return SizedBox(
-      width: width ?? double.infinity,
+      width: width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -111,7 +109,7 @@ class VerticalArticlePreview extends StatelessWidget {
               ),
               placeholder: LayoutBuilder(builder: (context, constraints) {
                 return Container(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   width: constraints.maxWidth,
                   height: constraints.maxWidth / data.imageAspectRatio,
                 );
@@ -124,18 +122,18 @@ class VerticalArticlePreview extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             data.category,
-            style: textTheme.subtitle1,
+            style: textTheme.titleMedium!,
           ),
           const SizedBox(height: 12),
           Text(
             data.title,
-            style: headlineTextStyle ?? textTheme.headline5,
+            style: headlineTextStyle ?? textTheme.headlineSmall!,
           ),
           if (showSnippet) ...[
             const SizedBox(height: 4),
             Text(
-              data.snippet,
-              style: textTheme.bodyText2,
+              data.snippet ?? '',
+              style: textTheme.bodyMedium!,
             ),
           ],
         ],
@@ -147,12 +145,12 @@ class VerticalArticlePreview extends StatelessWidget {
 List<Widget> buildArticlePreviewItems(BuildContext context) {
   Widget articleDivider = Container(
     margin: const EdgeInsets.symmetric(vertical: 16),
-    color: Colors.black.withOpacity(0.07),
+    color: Colors.black.withValues(alpha: 0.07),
     height: 1,
   );
   Widget sectionDivider = Container(
     margin: const EdgeInsets.symmetric(vertical: 16),
-    color: Colors.black.withOpacity(0.2),
+    color: Colors.black.withValues(alpha: 0.2),
     height: 1,
   );
   final textTheme = Theme.of(context).textTheme;
@@ -163,20 +161,20 @@ List<Widget> buildArticlePreviewItems(BuildContext context) {
         imageUrl: 'fortnightly/fortnightly_healthcare.jpg',
         imageAspectRatio: 391 / 248,
         category:
-            GalleryLocalizations.of(context).fortnightlyMenuWorld.toUpperCase(),
-        title: GalleryLocalizations.of(context).fortnightlyHeadlineHealthcare,
+            GalleryLocalizations.of(context)!.fortnightlyMenuWorld.toUpperCase(),
+        title: GalleryLocalizations.of(context)!.fortnightlyHeadlineHealthcare,
       ),
-      headlineTextStyle: textTheme.headline5.copyWith(fontSize: 20),
+      headlineTextStyle: textTheme.headlineSmall!.copyWith(fontSize: 20),
     ),
     articleDivider,
     HorizontalArticlePreview(
       data: ArticleData(
         imageUrl: 'fortnightly/fortnightly_war.png',
         imageAspectRatio: 1,
-        category: GalleryLocalizations.of(context)
+        category: GalleryLocalizations.of(context)!
             .fortnightlyMenuPolitics
             .toUpperCase(),
-        title: GalleryLocalizations.of(context).fortnightlyHeadlineWar,
+        title: GalleryLocalizations.of(context)!.fortnightlyHeadlineWar,
       ),
     ),
     articleDivider,
@@ -185,24 +183,24 @@ List<Widget> buildArticlePreviewItems(BuildContext context) {
         imageUrl: 'fortnightly/fortnightly_gas.png',
         imageAspectRatio: 1,
         category:
-            GalleryLocalizations.of(context).fortnightlyMenuTech.toUpperCase(),
-        title: GalleryLocalizations.of(context).fortnightlyHeadlineGasoline,
+            GalleryLocalizations.of(context)!.fortnightlyMenuTech.toUpperCase(),
+        title: GalleryLocalizations.of(context)!.fortnightlyHeadlineGasoline,
       ),
     ),
     sectionDivider,
     Text(
-      GalleryLocalizations.of(context).fortnightlyLatestUpdates,
-      style: textTheme.headline6,
+      GalleryLocalizations.of(context)!.fortnightlyLatestUpdates,
+      style: textTheme.titleLarge!,
     ),
     articleDivider,
     HorizontalArticlePreview(
       data: ArticleData(
         imageUrl: 'fortnightly/fortnightly_army.png',
         imageAspectRatio: 1,
-        category: GalleryLocalizations.of(context)
+        category: GalleryLocalizations.of(context)!
             .fortnightlyMenuPolitics
             .toUpperCase(),
-        title: GalleryLocalizations.of(context).fortnightlyHeadlineArmy,
+        title: GalleryLocalizations.of(context)!.fortnightlyHeadlineArmy,
       ),
       minutes: 2,
     ),
@@ -212,8 +210,8 @@ List<Widget> buildArticlePreviewItems(BuildContext context) {
         imageUrl: 'fortnightly/fortnightly_stocks.png',
         imageAspectRatio: 77 / 64,
         category:
-            GalleryLocalizations.of(context).fortnightlyMenuWorld.toUpperCase(),
-        title: GalleryLocalizations.of(context).fortnightlyHeadlineStocks,
+            GalleryLocalizations.of(context)!.fortnightlyMenuWorld.toUpperCase(),
+        title: GalleryLocalizations.of(context)!.fortnightlyHeadlineStocks,
       ),
       minutes: 5,
     ),
@@ -223,8 +221,8 @@ List<Widget> buildArticlePreviewItems(BuildContext context) {
         imageUrl: 'fortnightly/fortnightly_fabrics.png',
         imageAspectRatio: 76 / 64,
         category:
-            GalleryLocalizations.of(context).fortnightlyMenuTech.toUpperCase(),
-        title: GalleryLocalizations.of(context).fortnightlyHeadlineFabrics,
+            GalleryLocalizations.of(context)!.fortnightlyMenuTech.toUpperCase(),
+        title: GalleryLocalizations.of(context)!.fortnightlyHeadlineFabrics,
       ),
       minutes: 4,
     ),
@@ -233,13 +231,13 @@ List<Widget> buildArticlePreviewItems(BuildContext context) {
 }
 
 class HashtagBar extends StatelessWidget {
-  const HashtagBar({Key key}) : super(key: key);
+  const HashtagBar({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final verticalDivider = Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      color: Colors.black.withOpacity(0.1),
+      color: Colors.black.withValues(alpha: 0.1),
       width: 1,
     );
     final textTheme = Theme.of(context).textTheme;
@@ -254,36 +252,36 @@ class HashtagBar extends StatelessWidget {
           const SizedBox(width: 16),
           Center(
             child: Text(
-              '#${GalleryLocalizations.of(context).fortnightlyTrendingTechDesign}',
-              style: textTheme.subtitle2,
+              '#${GalleryLocalizations.of(context)!.fortnightlyTrendingTechDesign}',
+              style: textTheme.titleSmall!,
             ),
           ),
           verticalDivider,
           Center(
             child: Text(
-              '#${GalleryLocalizations.of(context).fortnightlyTrendingReform}',
-              style: textTheme.subtitle2,
+              '#${GalleryLocalizations.of(context)!.fortnightlyTrendingReform}',
+              style: textTheme.titleSmall!,
             ),
           ),
           verticalDivider,
           Center(
             child: Text(
-              '#${GalleryLocalizations.of(context).fortnightlyTrendingHealthcareRevolution}',
-              style: textTheme.subtitle2,
+              '#${GalleryLocalizations.of(context)!.fortnightlyTrendingHealthcareRevolution}',
+              style: textTheme.titleSmall!,
             ),
           ),
           verticalDivider,
           Center(
             child: Text(
-              '#${GalleryLocalizations.of(context).fortnightlyTrendingGreenArmy}',
-              style: textTheme.subtitle2,
+              '#${GalleryLocalizations.of(context)!.fortnightlyTrendingGreenArmy}',
+              style: textTheme.titleSmall!,
             ),
           ),
           verticalDivider,
           Center(
             child: Text(
-              '#${GalleryLocalizations.of(context).fortnightlyTrendingStocks}',
-              style: textTheme.subtitle2,
+              '#${GalleryLocalizations.of(context)!.fortnightlyTrendingStocks}',
+              style: textTheme.titleSmall!,
             ),
           ),
           verticalDivider,
@@ -294,7 +292,7 @@ class HashtagBar extends StatelessWidget {
 }
 
 class NavigationMenu extends StatelessWidget {
-  const NavigationMenu({Key key, this.isCloseable = false}) : super(key: key);
+  const NavigationMenu({Key? key, this.isCloseable = false}) : super(key: key);
 
   final bool isCloseable;
 
@@ -319,25 +317,25 @@ class NavigationMenu extends StatelessWidget {
           ),
         const SizedBox(height: 32),
         MenuItem(
-          GalleryLocalizations.of(context).fortnightlyMenuFrontPage,
+          GalleryLocalizations.of(context)!.fortnightlyMenuFrontPage,
           header: true,
         ),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuWorld),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuUS),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuPolitics),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuBusiness),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuTech),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuScience),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuSports),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuTravel),
-        MenuItem(GalleryLocalizations.of(context).fortnightlyMenuCulture),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuWorld),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuUS),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuPolitics),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuBusiness),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuTech),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuScience),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuSports),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuTravel),
+        MenuItem(GalleryLocalizations.of(context)!.fortnightlyMenuCulture),
       ],
     );
   }
 }
 
 class MenuItem extends StatelessWidget {
-  const MenuItem(this.title, {Key key, this.header = false}) : super(key: key);
+  const MenuItem(this.title, {Key? key, this.header = false}) : super(key: key);
 
   final String title;
   final bool header;
@@ -356,7 +354,7 @@ class MenuItem extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: Theme.of(context).textTheme.subtitle1.copyWith(
+              style: Theme.of(context).textTheme.titleMedium!.copyWith(
                     fontWeight: header ? FontWeight.w700 : FontWeight.w600,
                     fontSize: 16,
                   ),
@@ -369,7 +367,7 @@ class MenuItem extends StatelessWidget {
 }
 
 class StockItem extends StatelessWidget {
-  const StockItem({Key key, this.ticker, this.price, this.percent})
+  const StockItem({Key? key, required this.ticker, required this.price, required this.percent})
       : super(key: key);
 
   final String ticker;
@@ -387,21 +385,21 @@ class StockItem extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(ticker, style: textTheme.subtitle1),
+        Text(ticker, style: textTheme.titleMedium!),
         const SizedBox(height: 2),
         Row(
           children: [
             Expanded(
               child: Text(
                 price,
-                style: textTheme.subtitle2.copyWith(
-                  color: textTheme.subtitle2.color.withOpacity(0.75),
+                style: textTheme.titleSmall!.copyWith(
+                  color: textTheme.titleSmall!.color!.withValues(alpha: 0.75),
                 ),
               ),
             ),
             Text(
               percent > 0 ? '+' : '-',
-              style: textTheme.subtitle2.copyWith(
+              style: textTheme.titleSmall!.copyWith(
                 fontSize: 12,
                 color: percent > 0
                     ? const Color(0xff20CF63)
@@ -411,9 +409,9 @@ class StockItem extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               percentFormat.format(percent.abs() / 100),
-              style: textTheme.caption.copyWith(
+              style: textTheme.bodySmall!.copyWith(
                 fontSize: 12,
-                color: textTheme.subtitle2.color.withOpacity(0.75),
+                color: textTheme.titleSmall!.color!.withValues(alpha: 0.75),
               ),
             ),
           ],
@@ -426,7 +424,7 @@ class StockItem extends StatelessWidget {
 List<Widget> buildStockItems(BuildContext context) {
   Widget articleDivider = Container(
     margin: const EdgeInsets.symmetric(vertical: 16),
-    color: Colors.black.withOpacity(0.07),
+    color: Colors.black.withValues(alpha: 0.07),
     height: 1,
   );
   const imageAspectRatio = 165 / 55;
@@ -441,7 +439,7 @@ List<Widget> buildStockItems(BuildContext context) {
         ),
         placeholder: LayoutBuilder(builder: (context, constraints) {
           return Container(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             width: constraints.maxWidth,
             height: constraints.maxWidth / imageAspectRatio,
           );
@@ -486,7 +484,7 @@ List<Widget> buildStockItems(BuildContext context) {
 }
 
 class VideoPreview extends StatelessWidget {
-  const VideoPreview({Key key, this.data, this.time}) : super(key: key);
+  const VideoPreview({Key? key, required this.data, required this.time}) : super(key: key);
 
   final ArticleData data;
   final String time;
@@ -507,7 +505,7 @@ class VideoPreview extends StatelessWidget {
             ),
             placeholder: LayoutBuilder(builder: (context, constraints) {
               return Container(
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 width: constraints.maxWidth,
                 height: constraints.maxWidth / data.imageAspectRatio,
               );
@@ -521,13 +519,13 @@ class VideoPreview extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(data.category, style: textTheme.subtitle1),
+              child: Text(data.category, style: textTheme.titleMedium!),
             ),
-            Text(time, style: textTheme.bodyText1)
+            Text(time, style: textTheme.bodyLarge!)
           ],
         ),
         const SizedBox(height: 4),
-        Text(data.title, style: textTheme.headline5.copyWith(fontSize: 16)),
+        Text(data.title, style: textTheme.headlineSmall!.copyWith(fontSize: 16)),
       ],
     );
   }
@@ -539,10 +537,10 @@ List<Widget> buildVideoPreviewItems(BuildContext context) {
       data: ArticleData(
         imageUrl: 'fortnightly/fortnightly_feminists.jpg',
         imageAspectRatio: 148 / 88,
-        category: GalleryLocalizations.of(context)
+        category: GalleryLocalizations.of(context)!
             .fortnightlyMenuPolitics
             .toUpperCase(),
-        title: GalleryLocalizations.of(context).fortnightlyHeadlineFeminists,
+        title: GalleryLocalizations.of(context)!.fortnightlyHeadlineFeminists,
       ),
       time: '2:31',
     ),
@@ -552,8 +550,8 @@ List<Widget> buildVideoPreviewItems(BuildContext context) {
         imageUrl: 'fortnightly/fortnightly_bees.jpg',
         imageAspectRatio: 148 / 88,
         category:
-            GalleryLocalizations.of(context).fortnightlyMenuUS.toUpperCase(),
-        title: GalleryLocalizations.of(context).fortnightlyHeadlineBees,
+            GalleryLocalizations.of(context)!.fortnightlyMenuUS.toUpperCase(),
+        title: GalleryLocalizations.of(context)!.fortnightlyHeadlineBees,
       ),
       time: '1:37',
     ),
@@ -565,47 +563,47 @@ ThemeData buildTheme(BuildContext context) {
   return ThemeData(
     scaffoldBackgroundColor: Colors.white,
     appBarTheme: AppBarTheme(
-      color: Colors.white,
+      backgroundColor: Colors.white,
       elevation: 0,
       iconTheme: IconTheme.of(context).copyWith(color: Colors.black),
     ),
     highlightColor: Colors.transparent,
     textTheme: TextTheme(
       // preview snippet
-      bodyText2: GoogleFonts.merriweather(
+      bodyMedium: GoogleFonts.merriweather(
         fontWeight: FontWeight.w300,
         fontSize: 16,
-        textStyle: lightTextTheme.bodyText2,
+        textStyle: lightTextTheme.bodyMedium!,
       ),
       // time in latest updates
-      bodyText1: GoogleFonts.libreFranklin(
+      bodyLarge: GoogleFonts.libreFranklin(
         fontWeight: FontWeight.w500,
         fontSize: 11,
-        color: Colors.black.withOpacity(0.5),
-        textStyle: lightTextTheme.bodyText1,
+        color: Colors.black.withValues(alpha: 0.5),
+        textStyle: lightTextTheme.bodyLarge!,
       ),
       // preview headlines
-      headline5: GoogleFonts.libreFranklin(
+      headlineSmall: GoogleFonts.libreFranklin(
         fontWeight: FontWeight.w500,
         fontSize: 16,
-        textStyle: lightTextTheme.headline5,
+        textStyle: lightTextTheme.headlineSmall!,
       ),
       // (caption 2), preview category, stock ticker
-      subtitle1: GoogleFonts.robotoCondensed(
+      titleMedium: GoogleFonts.roboto(
         fontWeight: FontWeight.w700,
         fontSize: 16,
       ),
-      subtitle2: GoogleFonts.libreFranklin(
+      titleSmall: GoogleFonts.libreFranklin(
         fontWeight: FontWeight.w400,
         fontSize: 14,
-        textStyle: lightTextTheme.subtitle2,
+        textStyle: lightTextTheme.titleSmall!,
       ),
       // section titles: Top Highlights, Last Updated...
-      headline6: GoogleFonts.merriweather(
+      titleLarge: GoogleFonts.merriweather(
         fontWeight: FontWeight.w700,
         fontStyle: FontStyle.italic,
         fontSize: 14,
-        textStyle: lightTextTheme.headline6,
+        textStyle: lightTextTheme.titleLarge!,
       ),
     ),
   );
